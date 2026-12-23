@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma — Бахытхан Тамерлан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf5fb;--text:#0f2238;--muted:#53687d;--accent:#0e8c93;--on-accent:#fff;--bg-card:rgba(255,255,255,.82);--border:rgba(15,34,56,.12);--mark:#ffb48a;--warn:#c8483c;--blob-1:#b8ece6;--shadow:0 10px 30px rgba(15,60,90,.1);--shadow-lg:0 22px 55px rgba(15,60,90,.18);color-scheme:light}
+:root[data-theme="dark"]{--bg:#08131f;--text:#e7f3fb;--muted:#9db3c6;--accent:#4fe0cf;--on-accent:#08131f;--bg-card:rgba(20,39,58,.8);--border:rgba(200,230,255,.14);--warn:#ff8a7e;--blob-1:#12414a;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 22px 55px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Manrope,"Space Grotesk",system-ui,sans-serif;line-height:1.65;color:var(--text);background:radial-gradient(circle at 10% 0,var(--blob-1),transparent 40%),var(--bg);background-attachment:fixed}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono","Space Mono",monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topbar{position:sticky;top:0;z-index:20;padding:10px 16px}
+.topbar-inner,.about-strip-inner{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.logo,.footer-logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-star,.footer-logo span{color:var(--accent);margin-left:3px}
+.site-nav{display:flex;flex-wrap:wrap;gap:2px;margin:auto}
+.site-nav a{padding:5px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:600}
+.site-nav a.active{background:var(--accent);color:var(--on-accent)}
+.topbar-tools{display:flex;gap:8px;margin-left:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn,.theme-toggle,.menu-toggle{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover,.topic-card:hover{transform:translateY(-3px)}
+.btn.secondary,.theme-toggle,.menu-toggle{background:transparent;color:var(--accent)}
+.btn.danger{background:var(--warn);border-color:var(--warn)}
+.theme-toggle,.menu-toggle{padding:5px 11px;font-size:.85rem}
+.menu-toggle{display:none}
+.home-hero,.page-hero{padding:56px 24px 30px}
+.home-hero-content,.page-hero-inner,.page-content{max-width:1180px;margin:auto}
+.page-content{padding:10px 24px 40px}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.08;margin:14px 0}
+.page-hero h1,.home-hero h1 span{background:linear-gradient(90deg,var(--accent),#3b7fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge,.badge,.note{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg-card);font-size:.85rem;font-weight:700}
+.note{border-radius:8px;border-left:4px solid var(--accent)}
+.hero-desc{max-width:36em;font-size:1.1rem}
+.hero-actions,.badge-row,.tools,.filter-bar,.dialog-actions,.stats,.rating-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.hero-card,.code-block{background:#0f2238;color:#e7f3fb;padding:18px;border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
+.hero-card b{color:#4fe0cf}
+.about-strip{padding:0 24px}
+.about-strip-inner{justify-content:space-between}
+.about-label{display:block;font-size:.8rem;color:var(--muted)}
+.about-value{font-weight:700}
+.section-title{margin:44px 0 16px;font-size:1.8rem;width:fit-content;max-width:100%;background:linear-gradient(transparent 68%,var(--mark) 68% 90%,transparent 90%)}
+.about-me,.entry-card,.topic-card,.form-card,.example-box,.screen-card,.figma-project,.analytic-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}
+.card-grid,.screen-grid,.feature-grid,.screen-card-body .swatches,.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.topic-card{color:var(--text);text-decoration:none;margin:0;transition:transform .15s}
+.entry-card h3{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:0}
+.toggle-btn{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.explain,.example-box .label{padding:8px 12px;border-radius:10px;background:rgba(14,140,147,.09)}
+.hint,.counter,.opt,.result-count{font-size:.85rem;color:var(--muted)}
+.req,.field-error{color:var(--warn)}
+.field-error{margin:2px 0;font-size:.88rem}
+.warn{padding:10px 14px;border-radius:10px;border-left:4px solid var(--warn);background:rgba(200,72,60,.1)}
+.swatch{padding:18px;border-radius:14px;font-weight:700}
+.table-wrap,.admin-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;background:var(--bg-card);font-size:.93rem}
+.data-table th,.data-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(14,140,147,.14)}
+.form-card{max-width:680px}
+.form-row{margin-bottom:14px}
+.form-row>label,.label,.filter-bar label{display:block;font-weight:700}
+input:not([type=radio]),select,textarea{max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card)}
+.form-row input:not([type=radio]),.form-row select,.form-row textarea{width:100%}
+option{background:var(--bg);color:var(--text)}
+.tools input[type=search]{flex:1;min-width:200px}
+dialog{width:min(620px,92vw);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.schema img{cursor:zoom-in}
+.lightbox{width:auto;max-width:94vw}
+.lightbox img{max-height:75vh}
+.toast-area{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-lg)}
+.site-footer{text-align:center;padding:34px 16px;border-top:1px solid var(--border);color:var(--muted)}
+.mock,.dash-preview,.prototype,.proto-screen,.mobile-demo,.player-preview{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--bg-card);min-width:0}
+.mock-head,.mock-row,.mock-top,.mock-total,.dash-top,.song-row,.goal-row,.album-row,.dash-stats,.player-controls,.proto-controls,.proto-tabs,.track-times,.mobile-pills,.periods{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:6px 0}
+.chart-bars,.mock-bars{display:flex;align-items:end;gap:8px;height:110px}
+.chart-bars i,.mock-bars i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
+.mock-progress,.track-progress,.proto-progress{height:7px;border-radius:9px;background:var(--border);overflow:hidden}
+.mock-progress i,.track-progress i,.proto-progress i{display:block;height:100%;background:var(--accent)}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--accent) 68%,var(--border) 0)}
+@media(max-width:860px){
+.menu-toggle{display:inline-block}
+.site-nav{display:none;order:3;width:100%;flex-direction:column}
+.site-nav.open{display:flex}
+.tour-intro,.tour-grid,.feature-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Вид как на тёмном дизайне */
+body{background:radial-gradient(circle at 6% 4%,rgba(45,90,200,.28),transparent 30%),radial-gradient(circle at 95% 16%,rgba(30,160,150,.22),transparent 28%),radial-gradient(circle at 55% 100%,rgba(230,110,110,.12),transparent 32%),var(--bg);background-attachment:fixed}
+.topbar{padding:10px 16px 0}
+.topbar-inner{max-width:1600px;border-radius:40px;padding:9px 14px 9px 28px;min-height:68px}
+.logo{font-size:1.55rem}
+.logo-star{display:inline-block;color:#4fc8e8;font-size:1rem;margin-left:8px;text-shadow:0 0 12px #4fc8e8}
+.site-nav a{font-size:1rem;padding:10px 16px;border-radius:30px}
+.site-nav a.active,.btn{background:linear-gradient(120deg,#4fe0cf,#6b96ff);color:#08131f;border-color:transparent}
+.btn{border-radius:30px;padding:15px 30px;box-shadow:0 10px 30px rgba(79,200,230,.25)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.danger{background:var(--warn)}
+.theme-toggle,.menu-toggle{border-radius:30px;padding:10px 18px;color:var(--text);border-color:var(--border)}
+.home-hero{padding:90px 24px 60px}
+.home-hero-content{max-width:1480px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:80px;justify-items:start;align-content:center}
+.home-hero-content>*{grid-column:1}
+.hero-badge{color:var(--accent);padding:8px 20px}
+.home-hero h1{font-size:clamp(3rem,7vw,8rem);letter-spacing:-.03em;margin:30px 0 16px}
+.home-hero h1 span,.page-hero h1{background:linear-gradient(100deg,#4fd8d0 0%,#6b9bff 60%,#e8908c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{font-size:1.4rem;color:var(--muted)}
+.home-hero-content>.hero-card{grid-column:2;grid-row:1/5;align-self:center;justify-self:stretch;transform:rotate(2deg);background:linear-gradient(160deg,#10273f,#0a1a2d);border:1px solid var(--border);border-radius:34px;padding:30px 36px;font-size:1.15rem;line-height:1.9}
+.hero-card::before{content:"• • •";display:block;font-size:1.6rem;color:#5d7690;margin-bottom:14px}
+.about-strip-inner{max-width:1480px;border-radius:30px;padding:28px 34px}
+.about-label{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.about-value{font-size:1.15rem}
+@media(max-width:1200px){.site-nav a{font-size:.88rem;padding:7px 10px}}
+@media(max-width:860px){
+.topbar-inner{border-radius:24px;padding-left:18px}
+.home-hero{padding:40px 20px}
+.home-hero-content{display:block}
+.home-hero-content>.hero-card{transform:none;font-size:.9rem;padding:20px;margin-top:24px}
+}
+</style>
+<style>
+
+.tour-intro{padding:145px 28px 55px;max-width:1240px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.tour-intro h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;margin:0 0 18px}
+.tour-intro h1 span{color:var(--accent)}
+.tour-cover{min-height:300px;border-radius:28px;background:linear-gradient(120deg,rgba(4,30,45,.12),rgba(4,30,45,.6)),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200') center/cover;display:flex;align-items:end;padding:28px;color:white;box-shadow:var(--shadow-lg)}
+.tour-cover strong{font-size:1.7rem}
+.tour-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.tour-stat{padding:17px;border:1px solid var(--border);border-radius:18px;background:var(--bg-card)}
+.tour-stat b{display:block;font-size:1.3rem;color:var(--accent)}
+.tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.screen{overflow:hidden;border:1px solid var(--border);border-radius:22px;background:var(--bg-card);box-shadow:var(--shadow)}
+.screen img{width:100%;height:220px;object-fit:cover;display:block}
+.screen-body{padding:22px}
+.screen-body h3{margin:0 0 8px}
+.screen-tag{font-size:.75rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.feature{padding:18px;border-radius:16px;background:var(--bg-card);border:1px solid var(--border)}
+.feature b{display:block;margin-bottom:5px}
+.mobile-demo{max-width:350px;margin:24px auto;padding:12px;border:7px solid #172b3d;border-radius:34px;background:#f5f8f6;color:#142b38;box-shadow:var(--shadow-lg)}
+.mobile-demo img{width:100%;height:150px;object-fit:cover;border-radius:18px}
+.mobile-demo h3{font-size:1.45rem;line-height:1.15;margin:14px 0 7px}
+.mobile-demo p{font-size:.85rem;color:#536775}
+.mobile-pills{display:flex;gap:7px;flex-wrap:wrap}
+.mobile-pills span{font-size:.7rem;padding:6px 9px;background:#e4eeea;border-radius:20px}
+.mobile-card{margin-top:12px;background:white;border-radius:15px;padding:10px;display:flex;gap:10px;align-items:center}
+.mobile-card img{width:82px;height:72px;border-radius:10px}
+.mobile-card b{font-size:.82rem}
+.mobile-card small{display:block;color:#63727a}
+@media(max-width:760px){.tour-intro{grid-template-columns:1fr;padding-top:125px}.tour-cover{min-height:220px}.tour-grid,.feature-list{grid-template-columns:1fr}.tour-stats{grid-template-columns:1fr 1fr}.screen img{height:180px}}
+
+
+.finance-intro{padding:145px 28px 55px;max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.finance-intro h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;margin:12px 0 18px}
+.finance-intro h1 span{color:#38a58b}
+.dash-preview{background:#101d2a;color:#edf6f4;padding:25px;border-radius:25px;box-shadow:var(--shadow-lg)}
+.dash-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#b7c8c7;font-size:.8rem}
+.balance{font-size:2rem;font-weight:800;margin:12px 0 3px}
+.mini-label{font-size:.75rem;color:#a9bcbb}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.dash-stat{background:#1b2d3a;border-radius:15px;padding:13px}
+.dash-stat b{display:block;font-size:1.1rem;margin-top:5px}
+.dash-stat small{color:#aec1be}
+.chart-bars{height:105px;display:flex;align-items:end;gap:9px;padding:10px 4px 0;border-bottom:1px solid #3c5058}
+.chart-bars i{display:block;flex:1;border-radius:6px 6px 0 0;background:#43b89a;min-height:12px}
+.chart-labels{display:flex;justify-content:space-around;color:#a9bcbb;font-size:.65rem;padding-top:6px}
+.screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.screen-card{border:1px solid var(--border);border-radius:20px;background:var(--bg-card);overflow:hidden;box-shadow:var(--shadow)}
+.screen-card-body{padding:21px}
+.screen-card h3{margin:6px 0}
+.screen-no{font-size:.73rem;font-weight:800;color:#29977e;letter-spacing:.08em;text-transform:uppercase}
+.mock{background:#f1f6f4;color:#19342f;border-radius:15px;margin:17px;padding:16px;min-height:175px}
+.mock-head{display:flex;justify-content:space-between;font-size:.72rem;font-weight:800}
+.mock-total{font-size:1.6rem;font-weight:800;margin:12px 0}
+.mock-sub{font-size:.7rem;color:#668078}
+.mock-row{display:flex;justify-content:space-between;align-items:center;background:white;border-radius:10px;padding:9px;margin-top:8px;font-size:.72rem}
+.mock-pill{background:#dcefe9;border-radius:20px;padding:5px 8px;font-size:.65rem}
+.mock-bars{height:70px;display:flex;align-items:end;gap:8px;margin-top:10px}
+.mock-bars span{flex:1;background:#48a98f;border-radius:5px 5px 0 0}
+.mock-progress{height:9px;background:#dce8e3;border-radius:10px;overflow:hidden;margin:8px 0}
+.mock-progress i{display:block;height:100%;background:#27977d;border-radius:10px}
+.mock-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.mock-fields span{background:white;padding:10px;border-radius:8px;font-size:.65rem}
+.mock-button{margin-top:12px;background:#176f5e;color:white;text-align:center;padding:9px;border-radius:9px;font-size:.7rem;font-weight:800}
+.analytics{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.analytic-box{background:#f1f6f4;border-radius:13px;padding:13px;color:#19342f}
+.analytic-box b{font-size:.75rem}
+.donut{width:90px;height:90px;border-radius:50%;background:conic-gradient(#24977b 0 42%,#77c9ae 42% 68%,#f0bd62 68% 86%,#d6e2dc 86%);margin:12px auto;position:relative}
+.donut:after{content:"";position:absolute;inset:19px;border-radius:50%;background:#f1f6f4}
+.periods{display:flex;gap:5px;margin:12px 0}
+.periods span{padding:6px 8px;background:#dce9e4;border-radius:8px;font-size:.6rem}
+.periods span:first-child{background:#176f5e;color:white}
+.goal-row{margin-top:10px}
+.goal-row strong{font-size:.7rem}
+.goal-row small{float:right;font-size:.65rem;color:#668078}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{padding:17px;border:1px solid var(--border);border-radius:15px;background:var(--bg-card)}
+.feature b{display:block;margin-bottom:6px}
+@media(max-width:760px){.finance-intro{grid-template-columns:1fr;padding-top:125px}.screen-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.dash-preview{padding:18px}}
+
+
+.music-intro{padding:145px 28px 55px;max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.music-intro h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;margin:12px 0 18px}
+.music-intro h1 span{color:#b48aff}
+.player-preview{background:#171522;color:#f6f2ff;padding:24px;border-radius:26px;box-shadow:var(--shadow-lg);max-width:440px;width:100%;justify-self:center}
+.player-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;display:block}
+.track-title{font-size:1.25rem;font-weight:800;margin:16px 0 3px}
+.track-artist{color:#bcb6cc;font-size:.85rem}
+.track-progress{height:5px;background:#494458;border-radius:10px;margin:17px 0 7px;overflow:hidden}
+.track-progress i{display:block;width:38%;height:100%;background:#c4a2ff;border-radius:10px}
+.track-times{display:flex;justify-content:space-between;color:#bcb6cc;font-size:.68rem}
+.player-controls{display:flex;justify-content:center;align-items:center;gap:23px;margin-top:17px}
+.player-controls span{font-size:1.3rem}
+.player-controls .play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#c4a2ff;color:#211833;font-size:1.1rem}
+.screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.screen-card{border:1px solid var(--border);border-radius:20px;background:var(--bg-card);overflow:hidden;box-shadow:var(--shadow)}
+.screen-body{padding:20px}
+.screen-body h3{margin:6px 0}
+.screen-no{font-size:.73rem;font-weight:800;color:#9a70dc;letter-spacing:.08em;text-transform:uppercase}
+.mock{margin:16px;padding:16px;border-radius:15px;background:#1a1826;color:#f7f3ff;min-height:190px}
+.mock-top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:#d1c9df}
+.mock-title{font-weight:800;font-size:1.05rem;margin:13px 0 4px}
+.mock-sub{color:#b6aec7;font-size:.7rem}
+.album-row{display:flex;gap:9px;margin-top:12px}
+.album{flex:1;min-width:0}
+.album img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.album b{display:block;font-size:.65rem;margin-top:5px}
+.album small{font-size:.58rem;color:#b6aec7}
+.song-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #393445;font-size:.68rem}
+.song-row img{width:35px;height:35px;object-fit:cover;border-radius:7px}
+.song-row span:nth-child(2){flex:1}
+.mock-search{background:#302b3c;border-radius:9px;padding:10px;font-size:.7rem;color:#c6bfd3;margin-top:13px}
+.mock-artist{display:flex;align-items:center;gap:12px;margin-top:14px}
+.mock-artist img{width:78px;height:78px;border-radius:50%;object-fit:cover}
+.mock-btn{display:inline-block;background:#c4a2ff;color:#211833;padding:8px 13px;border-radius:20px;font-size:.65rem;font-weight:800;margin-top:10px}
+.prototype{background:#151321;color:#f8f4ff;border-radius:25px;padding:22px;max-width:780px;margin:20px auto;box-shadow:var(--shadow-lg)}
+.prototype-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.prototype-head small{color:#b9b0c9}
+.proto-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.proto-tabs button,.period-button{border:1px solid #514a60;background:#292537;color:#eee7ff;padding:8px 11px;border-radius:18px;font:inherit;font-size:.7rem;cursor:pointer}
+.proto-tabs button.active,.period-button.active{background:#c4a2ff;color:#211833;border-color:#c4a2ff}
+.proto-screen{display:none;min-height:280px}
+.proto-screen.active{display:block}
+.proto-screen h3{font-size:1.35rem;margin:8px 0}
+.proto-cover{width:min(220px,65%);aspect-ratio:1;object-fit:cover;border-radius:17px;display:block;margin:10px auto}
+.proto-song{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:1px solid #393445;cursor:pointer;border-radius:9px}
+.proto-song:hover{background:#292537}
+.proto-song img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+.proto-song span:nth-child(2){flex:1}
+.proto-song small{display:block;color:#b9b0c9}
+.proto-action{border:0;background:#c4a2ff;color:#211833;border-radius:20px;padding:10px 17px;font-weight:800;cursor:pointer;margin:6px 4px 6px 0}
+.proto-secondary{border:1px solid #5a5268;background:transparent;color:#f8f4ff;border-radius:20px;padding:9px 15px;cursor:pointer}
+.proto-player{text-align:center;max-width:320px;margin:auto}
+.proto-progress{width:100%;accent-color:#c4a2ff;margin:12px 0}
+.proto-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin:12px}
+.proto-controls button{border:0;background:none;color:white;font-size:1.45rem;cursor:pointer}
+.proto-controls .main-play{background:#c4a2ff;color:#211833;width:48px;height:48px;border-radius:50%}
+.proto-note{color:#b9b0c9;font-size:.75rem;text-align:center;margin-top:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{padding:17px;border:1px solid var(--border);border-radius:15px;background:var(--bg-card)}
+.feature b{display:block;margin-bottom:6px}
+@media(max-width:760px){.music-intro{grid-template-columns:1fr;padding-top:125px}.screen-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.player-preview{max-width:340px}}
+
+.figma-project{padding-top:35px;margin-top:35px;border-top:1px solid var(--border)}
+.figma-project-heading{max-width:1240px;margin:0 auto;padding:0 28px}
+.figma-project-heading span{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.figma-project-heading h2{font-size:clamp(1.8rem,4vw,3rem);margin:7px 0 22px}
+.figma-project:first-of-type{border-top:0;margin-top:0}
+@media(max-width:760px){.figma-project-heading{padding:0 18px}}
+</style></head><body>
+<header class="topbar"><div class="topbar-inner">
+<a href="index.html" class="logo">Тамерлан<span class="logo-star">●</span></a>
+<nav class="site-nav" id="siteNav" aria-label="Основное меню">
+<a href="index.html">Главная</a><a href="safety.html">Безопасность</a><a href="hardware.html">Оборудование</a><a href="software.html">ОС и ПО</a><a href="security.html">Инфобезопасность</a><a href="ux-ui.html">UX/UI</a><a href="figma.html" class="active" aria-current="page">Figma</a><a href="html-css.html">HTML · CSS · JS</a><a href="reviews.html">Отзывы</a>
+</nav><div class="topbar-tools"><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☾ Тёмная тема</button><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">☰ Меню</button></div>
+</div></header>
+<section class="tour-intro" style="padding-bottom:35px"><div><div class="hero-badge">Портфолио · UX/UI · Figma</div><h1>Три проекта<br><span>в одном разделе</span></h1><p class="intro">В этом разделе собраны три учебных проекта для Figma: туристическое агентство, приложение личных финансов и музыкальное приложение.</p><div class="tour-stats"><div class="tour-stat"><b>03</b>проекта</div><div class="tour-stat"><b>16</b>экранов и концепций</div><div class="tour-stat"><b>UX/UI</b>дизайн</div></div></div><div class="tour-cover"><strong>Figma<br>Design Projects</strong></div></section>
+<main class="page-content">
+<section class="figma-project" id="tour"><div class="figma-project-heading"><span>ПРОЕКТ FIGMA</span><h2>Сайт туристического агентства</h2></div><section class="tour-intro">
+<div><div class="hero-badge">Учебный проект · UX/UI · Figma</div>
+<h1>Путешествия<br><span>начинаются здесь</span></h1>
+<p class="intro">Концепция сайта туристического агентства. Задача проекта — помочь пользователю выбрать направление, сравнить туры, изучить подробности и отправить заявку на бронирование.</p>
+<div class="tour-stats"><div class="tour-stat"><b>04</b>основных экрана</div><div class="tour-stat"><b>01</b>мобильная версия</div><div class="tour-stat"><b>UX/UI</b>дизайн в Figma</div></div>
+<a href="#tour-screens" class="btn">Посмотреть структуру</a></div>
+<div class="tour-cover"><strong>Открой мир<br>вместе с нами</strong></div>
+</section>
+<main class="page-content">
+<h2 class="section-title" id="tour-screens">Структура проекта: 4 страницы</h2>
+<p class="intro">Все экраны оформляются в едином стиле: крупные фотографии, спокойная природная палитра, заметные кнопки и понятная навигация.</p>
+<div class="tour-grid">
+<article class="screen"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000" alt="Горное озеро и горы"><div class="screen-body"><div class="screen-tag">Экран 01 · Главная</div><h3>Популярные направления</h3><p>Первый экран с названием агентства, меню, большим фото и кнопкой «Выбрать тур». Ниже — популярные направления с фотографиями, кратким описанием и ценой «от».</p></div></article>
+<article class="screen"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1000" alt="Цветной прибрежный город"><div class="screen-body"><div class="screen-tag">Экран 02 · Каталог</div><h3>Каталог туров</h3><p>Карточки туров с изображением, страной, продолжительностью, датами выезда и стоимостью. Фильтры: направление, даты, бюджет и длительность.</p></div></article>
+<article class="screen"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000" alt="Горный пейзаж"><div class="screen-body"><div class="screen-tag">Экран 03 · Детали</div><h3>Подробная информация о туре</h3><p>Галерея фотографий, описание маршрута, программа по дням, что включено в стоимость, даты, цена и заметная кнопка перехода к бронированию.</p></div></article>
+<article class="screen"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000" alt="Путешественник у озера"><div class="screen-body"><div class="screen-tag">Экран 04 · Бронирование</div><h3>Форма заявки</h3><p>Поля для имени, телефона или почты, выбранного тура, даты и количества путешественников. Кнопка отправки и сообщение об успешной отправке.</p></div></article>
+</div>
+<h2 class="section-title">Обязательные элементы интерфейса</h2>
+<div class="feature-list">
+<div class="feature"><b>Фотографии</b>Большие изображения направлений и галерея тура.</div>
+<div class="feature"><b>Карточки туров</b>Название, страна, краткое описание и фото.</div>
+<div class="feature"><b>Стоимость и даты</b>Цена тура и доступные даты поездки.</div>
+<div class="feature"><b>Фильтры</b>По направлению, бюджету, длительности и дате.</div>
+<div class="feature"><b>Форма заявки</b>Контактные данные и параметры бронирования.</div>
+<div class="feature"><b>Навигация</b>Переходы между главной, каталогом, деталями и заявкой.</div>
+</div>
+<h2 class="section-title">Адаптивная мобильная версия главной</h2>
+<p class="intro">Для мобильного макета в Figma используется отдельный фрейм шириной около 390 px. Блоки перестраиваются в одну колонку, меню становится компактным, карточки удобно просматривать вертикально, а кнопки остаются крупными для нажатия.</p>
+<div class="mobile-demo">
+<div class="mobile-pills"><span>TRAVEL GO</span><span>☰ Меню</span></div>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700" alt="Горное озеро в мобильном макете">
+<h3>Открой мир<br>по-новому</h3><p>Подбери путешествие, которое запомнится надолго.</p>
+<div style="background:#176f69;color:white;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:.85rem">Найти путешествие</div>
+<h4 style="margin:16px 0 8px">Популярные туры</h4>
+<div class="mobile-card"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=300" alt="Итальянский город"><div><b>Италия · 7 дней</b><small>от 420 000 ₸</small></div></div>
+<div class="mobile-card"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300" alt="Горы"><div><b>Альпы · 5 дней</b><small>от 350 000 ₸</small></div></div>
+</div>
+<h2 class="section-title">Что подготовить в Figma</h2>
+<ol>
+<li>Создать файл и страницу «Travel Agency».</li>
+<li>Собрать четыре desktop-фрейма: главная, каталог, подробности тура и бронирование.</li>
+<li>Создать компоненты карточки тура, кнопок, полей формы и шапки сайта.</li>
+<li>Сделать отдельный мобильный фрейм главной страницы и настроить Auto Layout.</li>
+<li>Связать экраны прототипированием: главная → каталог → детали → бронирование.</li>
+</ol>
+<p class="note">Это описание и визуальная концепция проекта для портфолио. Сам редактируемый макет и прототип создаются непосредственно в Figma.</p>
+</main></section><section class="figma-project" id="finance"><div class="figma-project-heading"><span>ПРОЕКТ FIGMA</span><h2>Приложение для учёта личных финансов</h2></div><section class="finance-intro"><div>
+<div class="hero-badge">Учебный проект · UX/UI · Figma</div>
+<h1>Деньги<br><span>под контролем</span></h1>
+<p class="intro">Концепция приложения для учёта личных финансов. Пользователь видит баланс, контролирует расходы, распределяет траты по категориям и следит за целями накоплений.</p>
+<div class="hero-actions"><a href="#finance-screens" class="btn">Посмотреть экраны</a></div>
+</div>
+<div class="dash-preview">
+<div class="dash-top"><b>FINFLOW</b><span>Обзор · Декабрь 2026</span></div>
+<div class="mini-label">Общий баланс</div><div class="balance">₸ 845 000</div><div class="mini-label">Доступные средства</div>
+<div class="dash-stats"><div class="dash-stat"><small>Доходы</small><b>₸ 520 000</b></div><div class="dash-stat"><small>Расходы</small><b>₸ 184 500</b></div></div>
+<div class="dash-top"><b>Расходы за неделю</b><span>₸ 46 200</span></div>
+<div class="chart-bars"><i style="height:35%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:85%"></i><i style="height:56%"></i><i style="height:72%"></i><i style="height:42%"></i></div>
+<div class="chart-labels"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+</div></section>
+<main class="page-content">
+<h2 class="section-title" id="finance-screens">Структура проекта: 5 основных экранов</h2>
+<p class="intro">Ниже показаны шесть макетов: пять обязательных экранов и дополнительная аналитика. Все суммы демонстрационные, они нужны только для оформления интерфейса.</p>
+<div class="screen-grid">
+<article class="screen-card"><div class="mock"><div class="mock-head"><span>FINFLOW</span><span>Обзор</span></div><div class="mock-sub">Текущий баланс</div><div class="mock-total">₸ 845 000</div><div class="mock-fields"><span>Доходы<br><b>₸520 000</b></span><span>Расходы<br><b>₸184 500</b></span></div><div class="mock-sub" style="margin-top:12px">Расходы по дням</div><div class="mock-bars"><span style="height:35%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:85%"></span><span style="height:55%"></span><span style="height:72%"></span></div></div><div class="screen-card-body"><div class="screen-no">Экран 01 · Финансовая панель</div><h3>Главный обзор</h3><p>Общий баланс, суммы доходов и расходов за выбранный период, диаграмма трат и быстрые кнопки «Добавить расход» и «История».</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-head"><b>История операций</b><span>Фильтр</span></div><div class="mock-row"><span>🛒 Продукты<br><small class="mock-sub">Сегодня · 12:40</small></span><b>−₸ 8 500</b></div><div class="mock-row"><span>🚕 Транспорт<br><small class="mock-sub">Вчера · 18:20</small></span><b>−₸ 2 000</b></div><div class="mock-row"><span>💼 Зарплата<br><small class="mock-sub">1 декабря</small></span><b style="color:#21876f">+₸ 250 000</b></div><div class="mock-row"><span>☕ Кафе<br><small class="mock-sub">30 ноября</small></span><b>−₸ 3 200</b></div></div><div class="screen-card-body"><div class="screen-no">Экран 02 · История операций</div><h3>Список транзакций</h3><p>Лента доходов и расходов с датой, категорией и суммой. Поиск и фильтрация по типу операции, категории и периоду.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-head"><b>Новый расход</b><span>✕</span></div><div class="mock-sub">Сумма</div><div class="mock-total">₸ 0</div><div class="mock-fields"><span>Категория<br><b>Выбрать</b></span><span>Дата<br><b>07.12.2026</b></span><span>Счёт<br><b>Основной</b></span><span>Комментарий<br><b>Необязательно</b></span></div><div class="mock-button">Сохранить расход</div></div><div class="screen-card-body"><div class="screen-no">Экран 03 · Добавление расхода</div><h3>Форма операции</h3><p>Поля ввода суммы, выбора категории, даты, счёта и комментария. Основное действие — кнопка сохранения расхода.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-head"><b>Категории расходов</b><span>＋</span></div><div class="mock-row"><span>🛒 Продукты</span><b>₸ 56 000</b></div><div class="mock-row"><span>🚕 Транспорт</span><b>₸ 18 500</b></div><div class="mock-row"><span>🏠 Дом</span><b>₸ 42 000</b></div><div class="mock-row"><span>🎮 Развлечения</span><b>₸ 24 000</b></div><div class="mock-row"><span>💊 Здоровье</span><b>₸ 9 000</b></div></div><div class="screen-card-body"><div class="screen-no">Экран 04 · Категории расходов</div><h3>Распределение трат</h3><p>Список категорий с иконками, суммами и долей от общих расходов. Кнопка добавления и редактирования категории.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-head"><b>Цели накоплений</b><span>＋ Новая цель</span></div><div class="goal-row"><strong>Новый ноутбук</strong><small>₸ 180 000 / 300 000</small><div class="mock-progress"><i style="width:60%"></i></div></div><div class="goal-row"><strong>Путешествие</strong><small>₸ 90 000 / 250 000</small><div class="mock-progress"><i style="width:36%"></i></div></div><div class="goal-row"><strong>Резервный фонд</strong><small>₸ 120 000 / 200 000</small><div class="mock-progress"><i style="width:60%"></i></div></div><div class="mock-button">Добавить накопления</div></div><div class="screen-card-body"><div class="screen-no">Экран 05 · Цели накоплений</div><h3>Прогресс целей</h3><p>Название цели, нужная сумма, уже накопленные деньги, процент выполнения и прогресс-бар. Форма создания новой цели.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-head"><b>Аналитика</b><span>Период</span></div><div class="periods"><span>Неделя</span><span>Месяц</span><span>Год</span><span>Всё время</span></div><div class="analytics"><div class="analytic-box"><b>Расходы по категориям</b><div class="donut"></div><div class="mock-sub">Продукты · Дом · Транспорт</div></div><div class="analytic-box"><b>Доходы и расходы</b><div class="mock-bars"><span style="height:80%"></span><span style="height:45%"></span><span style="height:65%"></span><span style="height:35%"></span></div><div class="mock-sub">Сравнение периодов</div></div></div></div><div class="screen-card-body"><div class="screen-no">Дополнение · Экран аналитики</div><h3>Подробная аналитика</h3><p>Несколько диаграмм: расходы по категориям, сравнение доходов и расходов, динамика трат. Переключатель периода: неделя, месяц, год и всё время.</p></div></article>
+</div>
+<h2 class="section-title">Обязательные элементы интерфейса</h2>
+<div class="feature-grid">
+<div class="feature"><b>Диаграммы</b>Круговая структура расходов и график динамики.</div>
+<div class="feature"><b>Суммы и категории</b>Доходы, расходы и распределение по категориям.</div>
+<div class="feature"><b>Кнопки</b>Добавить расход, создать цель, сохранить и фильтровать.</div>
+<div class="feature"><b>Формы ввода</b>Сумма, дата, категория и комментарий.</div>
+<div class="feature"><b>Прогресс-бары</b>Наглядное выполнение целей накоплений.</div>
+<div class="feature"><b>Переключение периода</b>Неделя, месяц, год и весь период в аналитике.</div>
+</div>
+<h2 class="section-title">Что подготовить в Figma</h2>
+<ol><li>Создать файл «FinFlow — личные финансы» и страницу с дизайн-системой.</li><li>Собрать пять основных фреймов: панель, история, добавление расхода, категории и накопления.</li><li>Добавить шестой фрейм аналитики с несколькими диаграммами и вариантами периода.</li><li>Создать компоненты кнопок, полей ввода, карточек операций, категорий и прогресс-баров.</li><li>Связать экраны прототипа: панель → история / добавление расхода → категории / цели → аналитика.</li></ol>
+<p class="note">Это описание и визуальная концепция проекта для портфолио. Редактируемый макет и интерактивный прототип создаются непосредственно в Figma.</p>
+</main></section><section class="figma-project" id="music"><div class="figma-project-heading"><span>ПРОЕКТ FIGMA</span><h2>Музыкальное приложение</h2></div><section class="music-intro"><div>
+<div class="hero-badge">Учебный проект · UX/UI · Figma</div>
+<h1>Музыка<br><span>в твоём ритме</span></h1>
+<p class="intro">Концепция музыкального приложения: пользователь открывает рекомендации, ищет треки, знакомится с исполнителями, собирает плейлисты и управляет воспроизведением.</p>
+<a href="#music-screens" class="btn">Посмотреть экраны</a>
+</div><div class="player-preview">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900" alt="Музыкальная студия и оборудование">
+<div class="track-title">Midnight City</div><div class="track-artist">M83 · Hurry Up, We're Dreaming</div>
+<div class="track-progress"><i></i></div><div class="track-times"><span>1:18</span><span>4:03</span></div>
+<div class="player-controls"><span>⇄</span><span>◀</span><span class="play">▶</span><span>▶</span><span>♡</span></div>
+</div></section>
+<main class="page-content">
+<h2 class="section-title" id="music-screens">Пять основных экранов</h2>
+<p class="intro">Макеты объединены общей тёмной темой, яркими акцентами и крупными обложками. Используются демонстрационные названия треков и интерфейсные данные.</p>
+<div class="screen-grid">
+<article class="screen-card"><div class="mock"><div class="mock-top"><b>WAVE</b><span>⌕　◉</span></div><div class="mock-title">С возвращением!</div><div class="mock-sub">Подборка для твоего настроения</div><div class="album-row"><div class="album"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300" alt="Концерт"><b>Твой микс</b><small>Персонально</small></div><div class="album"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300" alt="Студия"><b>Новинки</b><small>Свежие релизы</small></div><div class="album"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300" alt="Фестиваль"><b>Энергия</b><small>Для движения</small></div></div></div><div class="screen-body"><div class="screen-no">Экран 01 · Главная</div><h3>Главная страница</h3><p>Персональные рекомендации, недавно прослушанные треки, популярные альбомы и быстрый переход к плейлистам.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-top"><b>Поиск</b><span>☷</span></div><div class="mock-search">⌕　Исполнители, песни, альбомы</div><div class="mock-title">Популярные запросы</div><div class="song-row"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt=""><span>Популярные треки<small>Плейлист</small></span><b>›</b></div><div class="song-row"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" alt=""><span>Электронная музыка<small>Жанр</small></span><b>›</b></div><div class="song-row"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=100" alt=""><span>Новые исполнители<small>Подборка</small></span><b>›</b></div></div><div class="screen-body"><div class="screen-no">Экран 02 · Поиск музыки</div><h3>Поиск</h3><p>Строка поиска, популярные запросы, результаты по исполнителям, альбомам и отдельным композициям, фильтры по жанру.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-artist"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300" alt="Портрет артиста"><div><div class="mock-title">Artist Name</div><div class="mock-sub">Исполнитель · 2,4 млн слушателей</div><span class="mock-btn">Подписаться</span></div></div><div class="mock-title">Популярное</div><div class="song-row"><span>01</span><span>First Light<small>Single</small></span><b>3:24</b></div><div class="song-row"><span>02</span><span>Runaway<small>Album</small></span><b>4:02</b></div><div class="song-row"><span>03</span><span>Afterglow<small>Single</small></span><b>3:48</b></div></div><div class="screen-body"><div class="screen-no">Экран 03 · Страница исполнителя</div><h3>Профиль артиста</h3><p>Фото и описание исполнителя, кнопка подписки, популярные композиции, альбомы и список релизов.</p></div></article>
+<article class="screen-card"><div class="mock"><div class="mock-top"><b>Моя музыка</b><span>＋</span></div><div class="mock-title">Вечерний маршрут</div><div class="mock-sub">Плейлист · 18 композиций · 1 ч 12 мин</div><div class="song-row"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt=""><span>Midnight Drive<small>Artist One</small></span><b>3:42</b></div><div class="song-row"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=100" alt=""><span>Blue Lights<small>Artist Two</small></span><b>4:01</b></div><div class="song-row"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" alt=""><span>Slow Motion<small>Artist Three</small></span><b>3:18</b></div></div><div class="screen-body"><div class="screen-no">Экран 04 · Плейлист</div><h3>Список композиций</h3><p>Обложка плейлиста, название, описание, количество треков, кнопки воспроизведения и перемешивания, список песен.</p></div></article>
+<article class="screen-card"><div class="mock"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500" alt="Музыкальная студия" style="width:100%;height:120px;object-fit:cover;border-radius:10px"><div class="mock-title">Midnight Drive</div><div class="mock-sub">Artist One</div><div class="track-progress"><i></i></div><div class="track-times"><span>1:18</span><span>3:42</span></div><div class="player-controls"><span>⇄</span><span>◀</span><span class="play">▶</span><span>▶</span><span>♡</span></div></div><div class="screen-body"><div class="screen-no">Экран 05 · Музыкальный плеер</div><h3>Экран воспроизведения</h3><p>Крупная обложка, название трека и исполнителя, кнопки назад/пауза/вперёд, прогресс-бар, перемешивание и избранное.</p></div></article>
+</div>
+<h2 class="section-title">Интерактивный прототип</h2>
+<p class="intro">Ниже — демонстрация логики прототипа: переключай экраны, выбирай композиции в списке и используй кнопки предыдущего/следующего трека. Такой же сценарий можно связать в Figma через Prototype.</p>
+<div class="prototype" id="musicPrototype">
+<div class="prototype-head"><b>WAVE · DEMO</b><small id="protoStatus">Главная</small></div>
+<div class="proto-tabs"><button class="active" data-screen="home">Главная</button><button data-screen="search">Поиск</button><button data-screen="artist">Исполнитель</button><button data-screen="playlist">Плейлист</button><button data-screen="player">Плеер</button></div>
+<section class="proto-screen active" data-view="home"><h3>Твоя музыка на сегодня</h3><p class="mock-sub">Подборки и последние прослушивания</p><div class="album-row"><div class="album"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300" alt=""><b>Night Vibes</b><small>Микс для вечера</small></div><div class="album"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300" alt=""><b>Fresh Beats</b><small>Новинки недели</small></div><div class="album"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300" alt=""><b>Focus</b><small>Для концентрации</small></div></div><button class="proto-action" data-go="search">Найти музыку</button><button class="proto-secondary" data-go="playlist">Мой плейлист</button></section>
+<section class="proto-screen" data-view="search"><h3>Поиск музыки</h3><div class="mock-search">⌕　Поиск треков и исполнителей</div><p class="mock-sub">Популярные композиции</p><div class="proto-song" data-track="0"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt=""><span>Midnight Drive<small>Artist One</small></span><b>▶</b></div><div class="proto-song" data-track="1"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=100" alt=""><span>Blue Lights<small>Artist Two</small></span><b>▶</b></div><div class="proto-song" data-track="2"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" alt=""><span>Slow Motion<small>Artist Three</small></span><b>▶</b></div><button class="proto-secondary" data-go="artist">Открыть исполнителя</button></section>
+<section class="proto-screen" data-view="artist"><h3>Artist One</h3><p class="mock-sub">Исполнитель · Популярные треки</p><div class="proto-song" data-track="0"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt=""><span>Midnight Drive<small>3:42</small></span><b>▶</b></div><div class="proto-song" data-track="1"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=100" alt=""><span>Blue Lights<small>4:01</small></span><b>▶</b></div><button class="proto-action" data-go="player">Перейти к плееру</button></section>
+<section class="proto-screen" data-view="playlist"><h3>Вечерний маршрут</h3><p class="mock-sub">Плейлист · 3 композиции</p><div class="proto-song" data-track="0"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt=""><span>Midnight Drive<small>Artist One</small></span><b>▶</b></div><div class="proto-song" data-track="1"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=100" alt=""><span>Blue Lights<small>Artist Two</small></span><b>▶</b></div><div class="proto-song" data-track="2"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" alt=""><span>Slow Motion<small>Artist Three</small></span><b>▶</b></div><button class="proto-action" data-go="player">Открыть плеер</button></section>
+<section class="proto-screen" data-view="player"><div class="proto-player"><img class="proto-cover" id="protoCover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500" alt="Обложка выбранной композиции"><h3 id="protoTrack">Midnight Drive</h3><p class="mock-sub" id="protoArtist">Artist One</p><input class="proto-progress" type="range" min="0" max="100" value="38" aria-label="Прогресс композиции"><div class="track-times"><span>1:24</span><span id="protoDuration">3:42</span></div><div class="proto-controls"><button aria-label="Предыдущая композиция" id="protoPrev">⏮</button><button class="main-play" id="protoPlay" aria-label="Воспроизвести или пауза">▶</button><button aria-label="Следующая композиция" id="protoNext">⏭</button></div></div></section>
+<p class="proto-note" id="protoMessage" aria-live="polite">Выбери экран или композицию, чтобы проверить переходы.</p>
+</div>
+<h2 class="section-title">Обязательные элементы</h2>
+<div class="feature-grid">
+<div class="feature"><b>Обложки альбомов</b>Иллюстрации альбомов, плейлистов и треков.</div>
+<div class="feature"><b>Кнопки управления</b>Воспроизведение, пауза, следующий и предыдущий трек.</div>
+<div class="feature"><b>Прогресс-бар</b>Положение воспроизведения и длительность композиции.</div>
+<div class="feature"><b>Список композиций</b>Названия песен, исполнители и длительность.</div>
+<div class="feature"><b>Навигация</b>Переходы между пятью основными экранами.</div>
+<div class="feature"><b>Интерактивность</b>Выбор песни и переключение треков в прототипе.</div>
+</div>
+<h2 class="section-title">Как собрать прототип в Figma</h2>
+<ol><li>Создать файл «WAVE — Music App» и настроить цветовую палитру и типографику.</li><li>Собрать пять фреймов: главная, поиск, исполнитель, плейлист и плеер.</li><li>Создать компоненты карточки альбома, строки композиции, кнопок и панели навигации.</li><li>В режиме Prototype связать карточки и кнопки с нужными экранами.</li><li>Настроить переходы между песнями: предыдущая, следующая и выбор композиции из списка.</li></ol>
+<p class="note">Интерактивный блок выше демонстрирует логику переходов на странице портфолио. Редактируемый Figma-файл и его собственный прототип нужно создать в Figma.</p>
+</main></section>
+</main>
+<footer class="site-footer"><div class="footer-logo">Тамерлан<span>●</span></div><p>Бахытхан Тамерлан · группа 2-135 W-D</p><p>© 2026 · Учебный проект</p></footer>
+<div class="toast-area" id="toastArea" aria-live="polite"></div><script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => document.querySelectorAll(s);
+  const root = document.documentElement;
+
+  const theme = $('#themeToggle');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.textContent = dark ? '☀ Светлая тема' : '☾ Тёмная тема';
+    theme.setAttribute('aria-pressed', dark);
+  };
+  theme?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    paint();
+  });
+  if (theme) paint();
+
+  $('#menuToggle')?.addEventListener('click', e =>
+    e.currentTarget.setAttribute('aria-expanded', $('#siteNav').classList.toggle('open')));
+
+  const fold = (button, open) => {
+    const body = button.closest('.entry-card').querySelector('.card-body');
+    if (!body) return;
+    body.hidden = !open;
+    button.textContent = open ? '−' : '+';
+    button.setAttribute('aria-expanded', open);
+  };
+  all('.toggle-btn').forEach(b => b.addEventListener('click', () => fold(b, b.getAttribute('aria-expanded') !== 'true')));
+  $('#collapseAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, false)));
+  $('#expandAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, true)));
+
+  $('#workSearch')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let found = 0;
+    all('[data-work]').forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(q);
+      if (!card.hidden) found++;
+    });
+    $('#resultCount').textContent = q ? 'Найдено: ' + found : '';
+    $('#emptyMessage').hidden = found > 0;
+  });
+
+  const box = $('#lightbox');
+  if (box) {
+    all('.schema img, .entry-card img').forEach(img => img.addEventListener('click', () => {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.querySelector('p').textContent = img.alt;
+      box.showModal();
+    }));
+    box.querySelector('[data-close]').addEventListener('click', () => box.close());
+  }
+
+  $('[data-demo-toast]')?.addEventListener('click', () => {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'Это уведомление работает.';
+    $('#toastArea').append(toast);
+    setTimeout(() => toast.remove(), 3000);
+  });
+})();
+</script>
+<script>
+
+(()=> {
+ const root=document.getElementById('musicPrototype'); if(!root)return;
+ const tracks=[
+  {name:'Midnight Drive',artist:'Artist One',duration:'3:42',cover:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500'},
+  {name:'Blue Lights',artist:'Artist Two',duration:'4:01',cover:'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500'},
+  {name:'Slow Motion',artist:'Artist Three',duration:'3:18',cover:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500'}
+ ];
+ let current=0,playing=false;
+ const status=root.querySelector('#protoStatus'),message=root.querySelector('#protoMessage');
+ function screen(name){root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));root.querySelectorAll('[data-screen]').forEach(x=>x.classList.toggle('active',x.dataset.screen===name));status.textContent=({home:'Главная',search:'Поиск',artist:'Исполнитель',playlist:'Плейлист',player:'Плеер'})[name];}
+ function update(){const t=tracks[current];root.querySelector('#protoTrack').textContent=t.name;root.querySelector('#protoArtist').textContent=t.artist;root.querySelector('#protoDuration').textContent=t.duration;root.querySelector('#protoCover').src=t.cover;root.querySelector('#protoPlay').textContent=playing?'Ⅱ':'▶';message.textContent='Выбрана композиция: '+t.name+' · '+t.artist;}
+ function choose(i){current=(i+tracks.length)%tracks.length;playing=true;update();screen('player');}
+ root.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>screen(b.dataset.screen)));
+ root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>screen(b.dataset.go)));
+ root.querySelectorAll('[data-track]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.track))));
+ root.querySelector('#protoPrev').addEventListener('click',()=>choose(current-1));
+ root.querySelector('#protoNext').addEventListener('click',()=>choose(current+1));
+ root.querySelector('#protoPlay').addEventListener('click',()=>{playing=!playing;update();message.textContent=playing?'Воспроизведение включено (демо-интерфейс).':'Воспроизведение приостановлено (демо-интерфейс).';});
+ update();
+})();
+
+</script></body></html>

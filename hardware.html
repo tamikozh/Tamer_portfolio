@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Компьютерное оборудование и периферия — Бахытхан Тамерлан</title>
+  <meta name="description" content="Устройства компьютера, диагностика, обслуживание">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#eaf5fb;--text:#0f2238;--muted:#53687d;--accent:#0e8c93;--on-accent:#fff;--bg-card:rgba(255,255,255,.82);--border:rgba(15,34,56,.12);--mark:#ffb48a;--warn:#c8483c;--blob-1:#b8ece6;--shadow:0 10px 30px rgba(15,60,90,.1);--shadow-lg:0 22px 55px rgba(15,60,90,.18);color-scheme:light}
+:root[data-theme="dark"]{--bg:#08131f;--text:#e7f3fb;--muted:#9db3c6;--accent:#4fe0cf;--on-accent:#08131f;--bg-card:rgba(20,39,58,.8);--border:rgba(200,230,255,.14);--warn:#ff8a7e;--blob-1:#12414a;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 22px 55px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Manrope,"Space Grotesk",system-ui,sans-serif;line-height:1.65;color:var(--text);background:radial-gradient(circle at 10% 0,var(--blob-1),transparent 40%),var(--bg);background-attachment:fixed}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono","Space Mono",monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topbar{position:sticky;top:0;z-index:20;padding:10px 16px}
+.topbar-inner,.about-strip-inner{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.logo,.footer-logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-star,.footer-logo span{color:var(--accent);margin-left:3px}
+.site-nav{display:flex;flex-wrap:wrap;gap:2px;margin:auto}
+.site-nav a{padding:5px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:600}
+.site-nav a.active{background:var(--accent);color:var(--on-accent)}
+.topbar-tools{display:flex;gap:8px;margin-left:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn,.theme-toggle,.menu-toggle{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover,.topic-card:hover{transform:translateY(-3px)}
+.btn.secondary,.theme-toggle,.menu-toggle{background:transparent;color:var(--accent)}
+.btn.danger{background:var(--warn);border-color:var(--warn)}
+.theme-toggle,.menu-toggle{padding:5px 11px;font-size:.85rem}
+.menu-toggle{display:none}
+.home-hero,.page-hero{padding:56px 24px 30px}
+.home-hero-content,.page-hero-inner,.page-content{max-width:1180px;margin:auto}
+.page-content{padding:10px 24px 40px}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.08;margin:14px 0}
+.page-hero h1,.home-hero h1 span{background:linear-gradient(90deg,var(--accent),#3b7fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge,.badge,.note{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg-card);font-size:.85rem;font-weight:700}
+.note{border-radius:8px;border-left:4px solid var(--accent)}
+.hero-desc{max-width:36em;font-size:1.1rem}
+.hero-actions,.badge-row,.tools,.filter-bar,.dialog-actions,.stats,.rating-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.hero-card,.code-block{background:#0f2238;color:#e7f3fb;padding:18px;border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
+.hero-card b{color:#4fe0cf}
+.about-strip{padding:0 24px}
+.about-strip-inner{justify-content:space-between}
+.about-label{display:block;font-size:.8rem;color:var(--muted)}
+.about-value{font-weight:700}
+.section-title{margin:44px 0 16px;font-size:1.8rem;width:fit-content;max-width:100%;background:linear-gradient(transparent 68%,var(--mark) 68% 90%,transparent 90%)}
+.about-me,.entry-card,.topic-card,.form-card,.example-box,.screen-card,.figma-project,.analytic-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}
+.card-grid,.screen-grid,.feature-grid,.screen-card-body .swatches,.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.topic-card{color:var(--text);text-decoration:none;margin:0;transition:transform .15s}
+.entry-card h3{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:0}
+.toggle-btn{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.explain,.example-box .label{padding:8px 12px;border-radius:10px;background:rgba(14,140,147,.09)}
+.hint,.counter,.opt,.result-count{font-size:.85rem;color:var(--muted)}
+.req,.field-error{color:var(--warn)}
+.field-error{margin:2px 0;font-size:.88rem}
+.warn{padding:10px 14px;border-radius:10px;border-left:4px solid var(--warn);background:rgba(200,72,60,.1)}
+.swatch{padding:18px;border-radius:14px;font-weight:700}
+.table-wrap,.admin-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;background:var(--bg-card);font-size:.93rem}
+.data-table th,.data-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(14,140,147,.14)}
+.form-card{max-width:680px}
+.form-row{margin-bottom:14px}
+.form-row>label,.label,.filter-bar label{display:block;font-weight:700}
+input:not([type=radio]),select,textarea{max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card)}
+.form-row input:not([type=radio]),.form-row select,.form-row textarea{width:100%}
+option{background:var(--bg);color:var(--text)}
+.tools input[type=search]{flex:1;min-width:200px}
+dialog{width:min(620px,92vw);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.schema img{cursor:zoom-in}
+.lightbox{width:auto;max-width:94vw}
+.lightbox img{max-height:75vh}
+.toast-area{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-lg)}
+.site-footer{text-align:center;padding:34px 16px;border-top:1px solid var(--border);color:var(--muted)}
+.mock,.dash-preview,.prototype,.proto-screen,.mobile-demo,.player-preview{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--bg-card);min-width:0}
+.mock-head,.mock-row,.mock-top,.mock-total,.dash-top,.song-row,.goal-row,.album-row,.dash-stats,.player-controls,.proto-controls,.proto-tabs,.track-times,.mobile-pills,.periods{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:6px 0}
+.chart-bars,.mock-bars{display:flex;align-items:end;gap:8px;height:110px}
+.chart-bars i,.mock-bars i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
+.mock-progress,.track-progress,.proto-progress{height:7px;border-radius:9px;background:var(--border);overflow:hidden}
+.mock-progress i,.track-progress i,.proto-progress i{display:block;height:100%;background:var(--accent)}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--accent) 68%,var(--border) 0)}
+@media(max-width:860px){
+.menu-toggle{display:inline-block}
+.site-nav{display:none;order:3;width:100%;flex-direction:column}
+.site-nav.open{display:flex}
+.tour-intro,.tour-grid,.feature-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Вид как на тёмном дизайне */
+body{background:radial-gradient(circle at 6% 4%,rgba(45,90,200,.28),transparent 30%),radial-gradient(circle at 95% 16%,rgba(30,160,150,.22),transparent 28%),radial-gradient(circle at 55% 100%,rgba(230,110,110,.12),transparent 32%),var(--bg);background-attachment:fixed}
+.topbar{padding:10px 16px 0}
+.topbar-inner{max-width:1600px;border-radius:40px;padding:9px 14px 9px 28px;min-height:68px}
+.logo{font-size:1.55rem}
+.logo-star{display:inline-block;color:#4fc8e8;font-size:1rem;margin-left:8px;text-shadow:0 0 12px #4fc8e8}
+.site-nav a{font-size:1rem;padding:10px 16px;border-radius:30px}
+.site-nav a.active,.btn{background:linear-gradient(120deg,#4fe0cf,#6b96ff);color:#08131f;border-color:transparent}
+.btn{border-radius:30px;padding:15px 30px;box-shadow:0 10px 30px rgba(79,200,230,.25)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.danger{background:var(--warn)}
+.theme-toggle,.menu-toggle{border-radius:30px;padding:10px 18px;color:var(--text);border-color:var(--border)}
+.home-hero{padding:90px 24px 60px}
+.home-hero-content{max-width:1480px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:80px;justify-items:start;align-content:center}
+.home-hero-content>*{grid-column:1}
+.hero-badge{color:var(--accent);padding:8px 20px}
+.home-hero h1{font-size:clamp(3rem,7vw,8rem);letter-spacing:-.03em;margin:30px 0 16px}
+.home-hero h1 span,.page-hero h1{background:linear-gradient(100deg,#4fd8d0 0%,#6b9bff 60%,#e8908c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{font-size:1.4rem;color:var(--muted)}
+.home-hero-content>.hero-card{grid-column:2;grid-row:1/5;align-self:center;justify-self:stretch;transform:rotate(2deg);background:linear-gradient(160deg,#10273f,#0a1a2d);border:1px solid var(--border);border-radius:34px;padding:30px 36px;font-size:1.15rem;line-height:1.9}
+.hero-card::before{content:"• • •";display:block;font-size:1.6rem;color:#5d7690;margin-bottom:14px}
+.about-strip-inner{max-width:1480px;border-radius:30px;padding:28px 34px}
+.about-label{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.about-value{font-size:1.15rem}
+@media(max-width:1200px){.site-nav a{font-size:.88rem;padding:7px 10px}}
+@media(max-width:860px){
+.topbar-inner{border-radius:24px;padding-left:18px}
+.home-hero{padding:40px 20px}
+.home-hero-content{display:block}
+.home-hero-content>.hero-card{transform:none;font-size:.9rem;padding:20px;margin-top:24px}
+}
+</style>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Тамерлан<span class="logo-star">●</span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="safety.html" title="Техника безопасности и охрана труда">Безопасность</a>
+      <a href="hardware.html" class="active" aria-current="page" title="Компьютерное оборудование и периферия">Оборудование</a>
+      <a href="software.html" title="Операционные системы и программное обеспечение">ОС и ПО</a>
+      <a href="security.html" title="Информационная безопасность">Инфобезопасность</a>
+      <a href="ux-ui.html">UX/UI</a>
+      <a href="figma.html">Figma</a>
+      <a href="html-css.html" class="active" aria-current="page" title="HTML, CSS и JavaScript">HTML · CSS · JS</a>
+      <a href="reviews.html">Отзывы</a>
+    </nav>
+    <div class="topbar-tools">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☾ Тёмная тема</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">☰ Меню</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">Бахытхан Тамерлан · Web Design · группа 2-135 W-D</div>
+    <h1>Компьютерное оборудование и периферия</h1>
+  </div>
+</section>
+
+<main class="page-content" id="content">
+<h2 class="section-title">Компьютерное оборудование и периферия</h2>
+<p class="intro">Состав компьютера, схемы, диагностика и профилактика, подбор комплектующих.</p>
+
+<div class="tools">
+  <label class="sr-only" for="workSearch">Поиск по работам</label>
+  <input type="search" id="workSearch" placeholder="Поиск по названию и содержанию работ…" autocomplete="off">
+  <span class="result-count" id="resultCount" aria-live="polite"></span>
+  <button type="button" class="btn secondary" id="collapseAll">Свернуть все</button>
+  <button type="button" class="btn secondary" id="expandAll">Развернуть все</button>
+</div>
+<p class="empty-message" id="emptyMessage" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+
+<article class="entry-card" data-work>
+  <h3><span>Внутренние и внешние устройства компьютера</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Внутренние и внешние устройства компьютера">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Список основных устройств и того, за что каждое отвечает.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Тип</th><th>Устройство</th><th>Назначение</th></tr></thead><tbody><tr><td>Внутреннее</td><td>Материнская плата</td><td>Соединяет компоненты компьютера.</td></tr><tr><td>Внутреннее</td><td>Процессор (CPU)</td><td>Выполняет вычисления и команды программ.</td></tr><tr><td>Внутреннее</td><td>Оперативная память (ОЗУ)</td><td>Временно хранит данные запущенных программ.</td></tr><tr><td>Внутреннее</td><td>SSD или HDD</td><td>Долго хранит файлы и систему.</td></tr><tr><td>Внутреннее</td><td>Видеокарта (GPU)</td><td>Обрабатывает графику.</td></tr><tr><td>Внутреннее</td><td>Блок питания</td><td>Подаёт на компоненты нужное питание.</td></tr><tr><td>Внешнее</td><td>Монитор</td><td>Показывает изображение.</td></tr><tr><td>Внешнее</td><td>Клавиатура и мышь</td><td>Вводят команды и данные.</td></tr><tr><td>Внешнее</td><td>Принтер и сканер</td><td>Печатают и оцифровывают документы.</td></tr><tr><td>Внешнее</td><td>Веб-камера, микрофон, колонки</td><td>Дают видео- и аудиосвязь.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Схема системной платы</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Схема системной платы">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Схема показывает, какие основные разъёмы и узлы есть на материнской плате.</p>
+    <div class="schema"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3OTAgMzQwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSIjZTNmNWY1IiBzdHJva2U9IiMwZThjOTMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjEzNS4wIiB5PSI2NiIgZmlsbD0iIzBmMjIzOCI+0KHQvtC60LXRgiDQv9GA0L7RhtC10YHRgdC+0YDQsDwvdGV4dD48cmVjdCB4PSIyODAiIHk9IjIwIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgwIiByeD0iMTQiIGZpbGw9IiNlM2Y1ZjUiIHN0cm9rZT0iIzBlOGM5MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzk1LjAiIHk9IjY2IiBmaWxsPSIjMGYyMjM4Ij7QodC70L7RgtGLINC/0LDQvNGP0YLQuDwvdGV4dD48cmVjdCB4PSI1NDAiIHk9IjIwIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgwIiByeD0iMTQiIGZpbGw9IiNlM2Y1ZjUiIHN0cm9rZT0iIzBlOGM5MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjU1LjAiIHk9IjY2IiBmaWxsPSIjMGYyMjM4Ij5QQ0kgRXhwcmVzczwvdGV4dD48cmVjdCB4PSIyMCIgeT0iMTMwIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgwIiByeD0iMTQiIGZpbGw9IiNlM2Y1ZjUiIHN0cm9rZT0iIzBlOGM5MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTM1LjAiIHk9IjE3NiIgZmlsbD0iIzBmMjIzOCI+TS4yINC4IFNBVEE8L3RleHQ+PHJlY3QgeD0iMjgwIiB5PSIxMzAiIHdpZHRoPSIyMzAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iI2UzZjVmNSIgc3Ryb2tlPSIjMGU4YzkzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzOTUuMCIgeT0iMTc2IiBmaWxsPSIjMGYyMjM4Ij7Qp9C40L/RgdC10YI8L3RleHQ+PHJlY3QgeD0iNTQwIiB5PSIxMzAiIHdpZHRoPSIyMzAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iI2UzZjVmNSIgc3Ryb2tlPSIjMGU4YzkzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2NTUuMCIgeT0iMTc2IiBmaWxsPSIjMGYyMjM4Ij7Qn9C40YLQsNC90LjQtSBBVFg8L3RleHQ+PHJlY3QgeD0iMjAiIHk9IjI0MCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSIjZTNmNWY1IiBzdHJva2U9IiMwZThjOTMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjEzNS4wIiB5PSIyODYiIGZpbGw9IiMwZjIyMzgiPtCX0LDQtNC90Y/RjyDQv9Cw0L3QtdC70Yw8L3RleHQ+PC9zdmc+" alt="Схема системной платы: сокет процессора, слоты памяти, PCI Express, M.2 и SATA, чипсет, питание ATX и задняя панель" loading="lazy"></div><p class="hint">Нажмите на картинку, чтобы увеличить её.</p><p>Процессор ставится в сокет, оперативная память в слоты DIMM, видеокарта в PCI Express, накопители подключаются через M.2 или SATA. Чипсет отвечает за обмен данными, питание приходит через разъём ATX, а USB, звук, сеть и видеовыходы собраны на задней панели.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Процессоры: основные параметры</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Процессоры: основные параметры">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Какие характеристики процессора нужно смотреть и что они значат.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Параметр</th><th>Что означает</th></tr></thead><tbody><tr><td>Количество ядер и потоков</td><td>Влияет на то, сколько задач процессор выполняет одновременно.</td></tr><tr><td>Частота</td><td>Показывает, сколько тактов процессор делает за секунду. Сама по себе она не определяет скорость.</td></tr><tr><td>Кэш</td><td>Быстрая память для данных, которые нужны чаще всего.</td></tr><tr><td>Сокет и поколение</td><td>Определяют, подойдёт ли процессор к материнской плате.</td></tr><tr><td>Энергопотребление</td><td>Влияет на требования к охлаждению и питанию.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Оперативная память: типы</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Оперативная память: типы">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Сравнение поколений оперативной памяти и где они используются.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Тип ОЗУ</th><th>Особенности</th><th>Применение</th></tr></thead><tbody><tr><td>DDR3</td><td>Старый стандарт, скорость ниже.</td><td>Старые компьютеры.</td></tr><tr><td>DDR4</td><td>Распространённый стандарт прошлых поколений.</td><td>Многие офисные и домашние компьютеры.</td></tr><tr><td>DDR5</td><td>Выше пропускная способность, новые режимы питания.</td><td>Современные платформы.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Диагностика накопителя</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Диагностика накопителя">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Что делать по шагам, если жёсткий диск или SSD ведёт себя странно.</p>
+    <ol><li>Сохранить важные данные и сделать резервную копию.</li><li>Проверить, видит ли накопитель BIOS или UEFI и система.</li><li>Посмотреть состояние SMART программой производителя.</li><li>Проверить свободное место и файловую систему средствами ОС.</li><li>Если слышны щелчки, диск пропадает или есть ошибки чтения, прекратить интенсивную работу и обратиться к специалисту.</li></ol>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Диагностика клавиатуры, мыши, принтера и монитора</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Диагностика клавиатуры, мыши, принтера и монитора">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Общий набор проверок, которые подходят для большинства устройств ввода и вывода.</p>
+    <ul><li>Проверить кабель, батарейки или заряд, USB-порт и подключение.</li><li>Переподключить устройство и попробовать другой порт.</li><li>Посмотреть настройки ОС и наличие драйвера в диспетчере устройств.</li><li>Для принтера проверить бумагу, картридж, очередь печати и выбранный принтер.</li><li>Для монитора проверить питание, видеокабель, выбранный вход и разрешение.</li></ul>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Профилактическое обслуживание компьютера</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Профилактическое обслуживание компьютера">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Что делать регулярно, чтобы компьютер работал дольше и без сбоев.</p>
+    <ul><li>Убирать пыль снаружи и чистить вентиляционные отверстия.</li><li>Следить за температурой и шумом вентиляторов.</li><li>Обновлять ОС, драйверы и программы из официальных источников.</li><li>Проверять антивирус и резервное копирование.</li><li>Проверять кабели, разъёмы и состояние накопителя.</li></ul>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Типовые неисправности периферии</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Типовые неисправности периферии">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Таблица с признаками поломки и тем, что проверить в первую очередь.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Устройство</th><th>Признак</th><th>Возможная причина и решение</th></tr></thead><tbody><tr><td>Монитор</td><td>Нет изображения</td><td>Проверить питание, кабель, выбранный вход и видеовыход.</td></tr><tr><td>Микрофон</td><td>Нет звука</td><td>Проверить выбранное устройство, разрешения и уровень входа.</td></tr><tr><td>Колонки</td><td>Нет звука или шум</td><td>Проверить питание, громкость, кабель и аудиовыход.</td></tr><tr><td>Веб-камера</td><td>Чёрный экран</td><td>Проверить разрешения приложений, подключение и драйвер.</td></tr><tr><td>Клавиатура</td><td>Не работают клавиши</td><td>Проверить раскладку, подключение, загрязнение и драйвер.</td></tr><tr><td>Мышь</td><td>Курсор двигается рывками</td><td>Почистить сенсор, проверить поверхность, батарейку и порт.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Комплексный алгоритм диагностики</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Комплексный алгоритм диагностики">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Единый порядок действий, который подходит почти для любой неисправности.</p>
+    <div class="schema"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3OTAgMjMwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSIjZTNmNWY1IiBzdHJva2U9IiMwZThjOTMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjEzNS4wIiB5PSI2NiIgZmlsbD0iIzBmMjIzOCI+MS4g0KHQuNC80L/RgtC+0Lw8L3RleHQ+PHJlY3QgeD0iMjgwIiB5PSIyMCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSIjZTNmNWY1IiBzdHJva2U9IiMwZThjOTMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM5NS4wIiB5PSI2NiIgZmlsbD0iIzBmMjIzOCI+Mi4g0J/QuNGC0LDQvdC40LUg0Lgg0LrQsNCx0LXQu9C4PC90ZXh0PjxyZWN0IHg9IjU0MCIgeT0iMjAiIHdpZHRoPSIyMzAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iI2UzZjVmNSIgc3Ryb2tlPSIjMGU4YzkzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2NTUuMCIgeT0iNTUiIGZpbGw9IiMwZjIyMzgiPjMuINCd0LDRgdGC0YDQvtC50LrQuDwvdGV4dD48dGV4dCB4PSI2NTUuMCIgeT0iNzciIGZpbGw9IiMwZjIyMzgiPtC4INC00YDQsNC50LLQtdGA0Ys8L3RleHQ+PHJlY3QgeD0iMjAiIHk9IjEzMCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSIjZTNmNWY1IiBzdHJva2U9IiMwZThjOTMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjEzNS4wIiB5PSIxNzYiIGZpbGw9IiMwZjIyMzgiPjQuINCi0LXRgdGCPC90ZXh0PjxyZWN0IHg9IjI4MCIgeT0iMTMwIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgwIiByeD0iMTQiIGZpbGw9IiNlM2Y1ZjUiIHN0cm9rZT0iIzBlOGM5MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzk1LjAiIHk9IjE3NiIgZmlsbD0iIzBmMjIzOCI+NS4g0KHQv9C10YbQuNCw0LvQuNGB0YI8L3RleHQ+PHJlY3QgeD0iNTQwIiB5PSIxMzAiIHdpZHRoPSIyMzAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iI2UzZjVmNSIgc3Ryb2tlPSIjMGU4YzkzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2NTUuMCIgeT0iMTc2IiBmaWxsPSIjMGYyMjM4Ij42LiDQn9C+0LLRgtC+0YDQvdCw0Y8g0L/RgNC+0LLQtdGA0LrQsDwvdGV4dD48L3N2Zz4=" alt="Алгоритм диагностики: симптом, питание и кабели, настройки и драйверы, тест, специалист, повторная проверка" loading="lazy"></div><p class="hint">Нажмите на картинку, чтобы увеличить её.</p><p>Сначала нужно определить симптом, потом проверить питание и соединения, затем настройки и драйверы и выполнить тест. Если проблема осталась, устройство передают специалисту, а после ремонта проверяют снова.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Подбор комплектации компьютера для разных пользователей</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Подбор комплектации компьютера для разных пользователей">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Для каждого человека нужна своя конфигурация, потому что задачи у всех разные.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Пользователь</th><th>Основная конфигурация</th><th>Почему подходит</th></tr></thead><tbody><tr><td>Студент</td><td>Современный процессор начального или среднего уровня, 16 ГБ ОЗУ, SSD на 512 ГБ, встроенная графика, монитор, клавиатура и мышь.</td><td>Хватает для браузера, документов, учёбы и видеосвязи.</td></tr><tr><td>Бухгалтер</td><td>Процессор среднего уровня, 16–32 ГБ ОЗУ, SSD на 1 ТБ, по возможности два монитора, ИБП.</td><td>Удобно работать с таблицами, учётными системами и множеством документов.</td></tr><tr><td>Веб-разработчик</td><td>Многоядерный процессор, 32 ГБ ОЗУ, SSD от 1 ТБ, дискретная графика при необходимости, монитор с высоким разрешением.</td><td>Подходит для редакторов кода, локальных серверов, виртуальных машин и графики.</td></tr></tbody></table></div><p class="note">Точные модели и бюджет нужно выбирать по актуальным ценам магазина и по совместимости сокета, материнской платы, памяти, корпуса и блока питания.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Диагностика компьютера: устройства, драйверы и приложения</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Диагностика компьютера: устройства, драйверы и приложения">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Какие свойства смотреть у каждого устройства и что делать при типичных поломках.</p>
+    <p>В Windows для проверки используют окно «Выполнить» (Win + R): команда <code>msinfo32</code> показывает сведения о системе, <code>dxdiag</code> показывает графику и звук, а <code>devmgmt.msc</code> открывает устройства и драйверы. Установленные приложения смотрят в разделе «Приложения» или «Программы и компоненты».</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Устройство, драйвер или приложение</th><th>Свойства</th><th>Что они значат и чем полезны</th><th>Возможные поломки и как исправить</th></tr></thead><tbody><tr><td>Процессор</td><td>Модель, число ядер, частота</td><td>Показывают возможности компьютера.</td><td>Перегрев или падение частоты: проверить охлаждение и нагрузку.</td></tr><tr><td>Оперативная память</td><td>Объём, тип, скорость</td><td>Влияет на то, сколько программ работает одновременно.</td><td>Ошибки памяти: проверить модули и запустить тест памяти.</td></tr><tr><td>Накопитель</td><td>Тип SSD или HDD, объём, состояние</td><td>Хранит систему и файлы. По состоянию видно риск отказа.</td><td>Ошибки чтения: сделать копию и провести диагностику.</td></tr><tr><td>Видеосистема</td><td>Модель, видеопамять, драйвер</td><td>Отвечает за вывод и обработку графики.</td><td>Артефакты на экране: проверить температуру, кабель и драйвер.</td></tr><tr><td>Сетевой адаптер</td><td>Модель, драйвер, скорость соединения</td><td>Обеспечивает подключение к сети.</td><td>Нет сети: проверить кабель, Wi-Fi и драйвер.</td></tr><tr><td>Аудиоустройство</td><td>Модель, драйвер, входы и выходы</td><td>Записывает и воспроизводит звук.</td><td>Нет звука: проверить устройство по умолчанию и громкость.</td></tr><tr><td>Клавиатура и мышь</td><td>Тип подключения, состояние</td><td>Нужны для ввода команд.</td><td>Проверить порт, батарейки, кабель и настройки.</td></tr><tr><td>Принтер</td><td>Модель, драйвер, очередь печати</td><td>Позволяет печатать документы.</td><td>Очистить очередь, проверить бумагу и подключение.</td></tr><tr><td>ОС и приложения</td><td>Версия, разрядность, обновления</td><td>Определяют совместимость и поддержку программ.</td><td>Обновить или восстановить приложение из официального источника.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Проверка клавиатуры и мыши</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Проверка клавиатуры и мыши">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Как проверить устройства ввода и что записывать по итогам теста.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Проверка</th><th>Как выполнить</th><th>Что записать</th></tr></thead><tbody><tr><td>Клавиатура</td><td>Открыть онлайн-тест клавиатуры, нажать каждую клавишу по очереди, затем проверить сочетания из трёх–четырёх клавиш.</td><td>Какие клавиши сработали и были ли пропуски.</td></tr><tr><td>Мышь</td><td>Проверить левую и правую кнопки и колесо, сделать серию кликов.</td><td>Были ли двойные или пропущенные клики.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Тамерлан<span>●</span></div>
+  <p>Бахытхан Тамерлан · группа 2-135 W-D</p>
+  <p>© 2026 · Учебный проект: сайт создан в образовательных целях</p>
+  <p><a href="admin.html">Вход для владельца</a></p>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Увеличенное изображение">
+  <img src="" alt="">
+  <p></p>
+  <button type="button" class="btn" data-close>Закрыть</button>
+</dialog>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => document.querySelectorAll(s);
+  const root = document.documentElement;
+
+  const theme = $('#themeToggle');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.textContent = dark ? '☀ Светлая тема' : '☾ Тёмная тема';
+    theme.setAttribute('aria-pressed', dark);
+  };
+  theme?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    paint();
+  });
+  if (theme) paint();
+
+  $('#menuToggle')?.addEventListener('click', e =>
+    e.currentTarget.setAttribute('aria-expanded', $('#siteNav').classList.toggle('open')));
+
+  const fold = (button, open) => {
+    const body = button.closest('.entry-card').querySelector('.card-body');
+    if (!body) return;
+    body.hidden = !open;
+    button.textContent = open ? '−' : '+';
+    button.setAttribute('aria-expanded', open);
+  };
+  all('.toggle-btn').forEach(b => b.addEventListener('click', () => fold(b, b.getAttribute('aria-expanded') !== 'true')));
+  $('#collapseAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, false)));
+  $('#expandAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, true)));
+
+  $('#workSearch')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let found = 0;
+    all('[data-work]').forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(q);
+      if (!card.hidden) found++;
+    });
+    $('#resultCount').textContent = q ? 'Найдено: ' + found : '';
+    $('#emptyMessage').hidden = found > 0;
+  });
+
+  const box = $('#lightbox');
+  if (box) {
+    all('.schema img, .entry-card img').forEach(img => img.addEventListener('click', () => {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.querySelector('p').textContent = img.alt;
+      box.showModal();
+    }));
+    box.querySelector('[data-close]').addEventListener('click', () => box.close());
+  }
+
+  $('[data-demo-toast]')?.addEventListener('click', () => {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'Это уведомление работает.';
+    $('#toastArea').append(toast);
+    setTimeout(() => toast.remove(), 3000);
+  });
+})();
+</script>
+</body>
+</html>

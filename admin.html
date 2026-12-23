@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель владельца — Бахытхан Тамерлан</title>
+  <meta name="description" content="Управление отзывами (только для владельца).">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#eaf5fb;--text:#0f2238;--muted:#53687d;--accent:#0e8c93;--on-accent:#fff;--bg-card:rgba(255,255,255,.82);--border:rgba(15,34,56,.12);--mark:#ffb48a;--warn:#c8483c;--blob-1:#b8ece6;--shadow:0 10px 30px rgba(15,60,90,.1);--shadow-lg:0 22px 55px rgba(15,60,90,.18);color-scheme:light}
+:root[data-theme="dark"]{--bg:#08131f;--text:#e7f3fb;--muted:#9db3c6;--accent:#4fe0cf;--on-accent:#08131f;--bg-card:rgba(20,39,58,.8);--border:rgba(200,230,255,.14);--warn:#ff8a7e;--blob-1:#12414a;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 22px 55px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Manrope,"Space Grotesk",system-ui,sans-serif;line-height:1.65;color:var(--text);background:radial-gradient(circle at 10% 0,var(--blob-1),transparent 40%),var(--bg);background-attachment:fixed}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono","Space Mono",monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topbar{position:sticky;top:0;z-index:20;padding:10px 16px}
+.topbar-inner,.about-strip-inner{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.logo,.footer-logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-star,.footer-logo span{color:var(--accent);margin-left:3px}
+.site-nav{display:flex;flex-wrap:wrap;gap:2px;margin:auto}
+.site-nav a{padding:5px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:600}
+.site-nav a.active{background:var(--accent);color:var(--on-accent)}
+.topbar-tools{display:flex;gap:8px;margin-left:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn,.theme-toggle,.menu-toggle{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover,.topic-card:hover{transform:translateY(-3px)}
+.btn.secondary,.theme-toggle,.menu-toggle{background:transparent;color:var(--accent)}
+.btn.danger{background:var(--warn);border-color:var(--warn)}
+.theme-toggle,.menu-toggle{padding:5px 11px;font-size:.85rem}
+.menu-toggle{display:none}
+.home-hero,.page-hero{padding:56px 24px 30px}
+.home-hero-content,.page-hero-inner,.page-content{max-width:1180px;margin:auto}
+.page-content{padding:10px 24px 40px}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.08;margin:14px 0}
+.page-hero h1,.home-hero h1 span{background:linear-gradient(90deg,var(--accent),#3b7fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge,.badge,.note{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg-card);font-size:.85rem;font-weight:700}
+.note{border-radius:8px;border-left:4px solid var(--accent)}
+.hero-desc{max-width:36em;font-size:1.1rem}
+.hero-actions,.badge-row,.tools,.filter-bar,.dialog-actions,.stats,.rating-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.hero-card,.code-block{background:#0f2238;color:#e7f3fb;padding:18px;border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
+.hero-card b{color:#4fe0cf}
+.about-strip{padding:0 24px}
+.about-strip-inner{justify-content:space-between}
+.about-label{display:block;font-size:.8rem;color:var(--muted)}
+.about-value{font-weight:700}
+.section-title{margin:44px 0 16px;font-size:1.8rem;width:fit-content;max-width:100%;background:linear-gradient(transparent 68%,var(--mark) 68% 90%,transparent 90%)}
+.about-me,.entry-card,.topic-card,.form-card,.example-box,.screen-card,.figma-project,.analytic-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}
+.card-grid,.screen-grid,.feature-grid,.screen-card-body .swatches,.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.topic-card{color:var(--text);text-decoration:none;margin:0;transition:transform .15s}
+.entry-card h3{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:0}
+.toggle-btn{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.explain,.example-box .label{padding:8px 12px;border-radius:10px;background:rgba(14,140,147,.09)}
+.hint,.counter,.opt,.result-count{font-size:.85rem;color:var(--muted)}
+.req,.field-error{color:var(--warn)}
+.field-error{margin:2px 0;font-size:.88rem}
+.warn{padding:10px 14px;border-radius:10px;border-left:4px solid var(--warn);background:rgba(200,72,60,.1)}
+.swatch{padding:18px;border-radius:14px;font-weight:700}
+.table-wrap,.admin-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;background:var(--bg-card);font-size:.93rem}
+.data-table th,.data-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(14,140,147,.14)}
+.form-card{max-width:680px}
+.form-row{margin-bottom:14px}
+.form-row>label,.label,.filter-bar label{display:block;font-weight:700}
+input:not([type=radio]),select,textarea{max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card)}
+.form-row input:not([type=radio]),.form-row select,.form-row textarea{width:100%}
+option{background:var(--bg);color:var(--text)}
+.tools input[type=search]{flex:1;min-width:200px}
+dialog{width:min(620px,92vw);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.schema img{cursor:zoom-in}
+.lightbox{width:auto;max-width:94vw}
+.lightbox img{max-height:75vh}
+.toast-area{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-lg)}
+.site-footer{text-align:center;padding:34px 16px;border-top:1px solid var(--border);color:var(--muted)}
+.mock,.dash-preview,.prototype,.proto-screen,.mobile-demo,.player-preview{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--bg-card);min-width:0}
+.mock-head,.mock-row,.mock-top,.mock-total,.dash-top,.song-row,.goal-row,.album-row,.dash-stats,.player-controls,.proto-controls,.proto-tabs,.track-times,.mobile-pills,.periods{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:6px 0}
+.chart-bars,.mock-bars{display:flex;align-items:end;gap:8px;height:110px}
+.chart-bars i,.mock-bars i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
+.mock-progress,.track-progress,.proto-progress{height:7px;border-radius:9px;background:var(--border);overflow:hidden}
+.mock-progress i,.track-progress i,.proto-progress i{display:block;height:100%;background:var(--accent)}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--accent) 68%,var(--border) 0)}
+@media(max-width:860px){
+.menu-toggle{display:inline-block}
+.site-nav{display:none;order:3;width:100%;flex-direction:column}
+.site-nav.open{display:flex}
+.tour-intro,.tour-grid,.feature-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Вид как на тёмном дизайне */
+body{background:radial-gradient(circle at 6% 4%,rgba(45,90,200,.28),transparent 30%),radial-gradient(circle at 95% 16%,rgba(30,160,150,.22),transparent 28%),radial-gradient(circle at 55% 100%,rgba(230,110,110,.12),transparent 32%),var(--bg);background-attachment:fixed}
+.topbar{padding:10px 16px 0}
+.topbar-inner{max-width:1600px;border-radius:40px;padding:9px 14px 9px 28px;min-height:68px}
+.logo{font-size:1.55rem}
+.logo-star{display:inline-block;color:#4fc8e8;font-size:1rem;margin-left:8px;text-shadow:0 0 12px #4fc8e8}
+.site-nav a{font-size:1rem;padding:10px 16px;border-radius:30px}
+.site-nav a.active,.btn{background:linear-gradient(120deg,#4fe0cf,#6b96ff);color:#08131f;border-color:transparent}
+.btn{border-radius:30px;padding:15px 30px;box-shadow:0 10px 30px rgba(79,200,230,.25)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.danger{background:var(--warn)}
+.theme-toggle,.menu-toggle{border-radius:30px;padding:10px 18px;color:var(--text);border-color:var(--border)}
+.home-hero{padding:90px 24px 60px}
+.home-hero-content{max-width:1480px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:80px;justify-items:start;align-content:center}
+.home-hero-content>*{grid-column:1}
+.hero-badge{color:var(--accent);padding:8px 20px}
+.home-hero h1{font-size:clamp(3rem,7vw,8rem);letter-spacing:-.03em;margin:30px 0 16px}
+.home-hero h1 span,.page-hero h1{background:linear-gradient(100deg,#4fd8d0 0%,#6b9bff 60%,#e8908c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{font-size:1.4rem;color:var(--muted)}
+.home-hero-content>.hero-card{grid-column:2;grid-row:1/5;align-self:center;justify-self:stretch;transform:rotate(2deg);background:linear-gradient(160deg,#10273f,#0a1a2d);border:1px solid var(--border);border-radius:34px;padding:30px 36px;font-size:1.15rem;line-height:1.9}
+.hero-card::before{content:"• • •";display:block;font-size:1.6rem;color:#5d7690;margin-bottom:14px}
+.about-strip-inner{max-width:1480px;border-radius:30px;padding:28px 34px}
+.about-label{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.about-value{font-size:1.15rem}
+@media(max-width:1200px){.site-nav a{font-size:.88rem;padding:7px 10px}}
+@media(max-width:860px){
+.topbar-inner{border-radius:24px;padding-left:18px}
+.home-hero{padding:40px 20px}
+.home-hero-content{display:block}
+.home-hero-content>.hero-card{transform:none;font-size:.9rem;padding:20px;margin-top:24px}
+}
+</style>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Тамерлан<span class="logo-star">●</span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="safety.html" title="Техника безопасности и охрана труда">Безопасность</a>
+      <a href="hardware.html" title="Компьютерное оборудование и периферия">Оборудование</a>
+      <a href="software.html" title="Операционные системы и программное обеспечение">ОС и ПО</a>
+      <a href="security.html" title="Информационная безопасность">Инфобезопасность</a>
+      <a href="ux-ui.html">UX/UI</a>
+      <a href="figma.html">Figma</a>
+      <a href="html-css.html" title="HTML, CSS и JavaScript">HTML · CSS · JS</a>
+      <a href="reviews.html">Отзывы</a>
+    </nav>
+    <div class="topbar-tools">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☾ Тёмная тема</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">☰ Меню</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">Бахытхан Тамерлан · Web Design · группа 2-135 W-D</div>
+    <h1>Панель владельца</h1>
+  </div>
+</section>
+
+<main class="page-content" id="content">
+<h2 class="section-title">Панель владельца</h2>
+
+<section id="loginBox" class="form-card" hidden>
+  <p class="intro">Эта страница предназначена только для владельца сайта. Войдите, чтобы просматривать, добавлять, изменять и удалять отзывы.</p>
+  <form id="loginForm" novalidate>
+    <div class="form-row">
+      <label for="loginEmail">Ник или почта</label>
+      <input type="text" id="loginEmail" name="email" autocomplete="username" required>
+    </div>
+    <div class="form-row">
+      <label for="loginPassword">Пароль</label>
+      <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+    </div>
+    <p class="field-error" id="loginStatus" role="alert"></p>
+    <button type="submit" class="btn">Войти</button>
+  </form>
+</section>
+
+<section id="adminPanel" hidden>
+  <div class="tools">
+    <button type="button" class="btn" id="addBtn">+ Добавить запись</button>
+    <button type="button" class="btn secondary" id="logoutBtn">Выйти</button>
+  </div>
+  <p class="empty-message" id="adminStatus" hidden></p>
+  <div class="admin-table-wrap">
+    <table class="data-table admin-table">
+      <thead><tr><th>№</th><th>Дата</th><th>Имя</th><th>Почта</th><th>Тема</th><th>Оценка</th><th>Отзыв</th><th>Действия</th></tr></thead>
+      <tbody id="adminRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<dialog id="editDialog" aria-labelledby="editTitle">
+  <h3 id="editTitle">Запись</h3>
+  <form id="editForm" novalidate>
+      <div class="form-row">
+        <label for="e_name">Имя <span class="req">*</span></label>
+        <input type="text" id="e_name" name="name" required minlength="2" maxlength="50" autocomplete="given-name">
+        <p class="field-error" data-error-for="name" role="alert"></p>
+      </div>
+      <div class="form-row">
+        <label for="e_email">Электронная почта <span class="req">*</span></label>
+        <input type="email" id="e_email" name="email" required maxlength="100" autocomplete="email">
+        <p class="hint">Почта видна только владельцу сайта и нигде не публикуется.</p>
+        <p class="field-error" data-error-for="email" role="alert"></p>
+      </div>
+      <div class="form-row">
+        <label for="e_category">О чём отзыв <span class="req">*</span></label>
+        <select id="e_category" name="category" required>
+          <option value="">— выберите тему —</option>
+          <option>Работы по информатике</option>
+          <option>Дизайн сайта</option>
+          <option>Другое</option>
+        </select>
+        <p class="field-error" data-error-for="category" role="alert"></p>
+      </div>
+      <div class="form-row">
+        <fieldset class="rating-group" style="border:0;padding:0;margin:0">
+          <legend class="label">Оценка <span class="req">*</span></legend>
+          <label><input type="radio" name="rating" value="1" required> 1</label>
+          <label><input type="radio" name="rating" value="2" > 2</label>
+          <label><input type="radio" name="rating" value="3" > 3</label>
+          <label><input type="radio" name="rating" value="4" > 4</label>
+          <label><input type="radio" name="rating" value="5" > 5</label>
+        </fieldset>
+        <p class="field-error" data-error-for="rating" role="alert"></p>
+      </div>
+      <div class="form-row">
+        <label for="e_message">Отзыв <span class="req">*</span></label>
+        <textarea id="e_message" name="message" required maxlength="500" rows="5"></textarea>
+        <p class="counter" data-counter-for="message"></p>
+        <p class="field-error" data-error-for="message" role="alert"></p>
+      </div>
+      <div class="form-row">
+        <label for="e_suggestion">Предложение по улучшению <span class="opt">(необязательно)</span></label>
+        <textarea id="e_suggestion" name="suggestion" maxlength="300" rows="3"></textarea>
+        <p class="counter" data-counter-for="suggestion"></p>
+        <p class="field-error" data-error-for="suggestion" role="alert"></p>
+      </div>
+    <div class="dialog-actions">
+      <button type="submit" class="btn">Сохранить</button>
+      <button type="button" class="btn secondary" data-cancel>Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" aria-labelledby="confirmText">
+  <p id="confirmText"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn danger" id="confirmYes">Да, удалить</button>
+    <button type="button" class="btn secondary" data-cancel>Отмена</button>
+  </div>
+</dialog>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Тамерлан<span>●</span></div>
+  <p>Бахытхан Тамерлан · группа 2-135 W-D</p>
+  <p>© 2026 · Учебный проект: сайт создан в образовательных целях</p>
+  <p><a href="admin.html">Вход для владельца</a></p>
+</footer>
+
+<div class="toast-area" id="toastArea" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Публичные настройки Supabase. Этот ключ можно хранить в репозитории.
+window.SUPABASE_CONFIG = {
+  url: 'https://wvxoqkvxbhkdnkqpghvy.supabase.co',
+  key: 'sb_publishable_WM21kOKlyYUfF7HHRopqpQ_py9na2TC'
+};
+</script>
+<script>
+// Общий код для страницы отзывов и панели владельца
+(() => {
+  const cfg = window.SUPABASE_CONFIG;
+  const client = window.supabase && cfg ? window.supabase.createClient(cfg.url, cfg.key) : null;
+  const FIELDS = ['name', 'email', 'category', 'rating', 'message', 'suggestion'];
+  const PUBLIC = 'id,name,category,rating,message,suggestion,created_at';
+
+  const run = async query => {
+    if (!client) throw new Error('Supabase не загрузился');
+    const { data, error } = await query();
+    if (error) throw error;
+    return data;
+  };
+
+  // Создаёт элемент; текст вставляется как текст, а не как HTML
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+
+  const toast = text => {
+    const area = document.getElementById('toastArea');
+    if (!area) return;
+    const node = el('div', text, 'toast');
+    area.append(node);
+    setTimeout(() => node.remove(), 4000);
+  };
+
+  const check = v => {
+    const errors = {};
+    if (v.name.length < 2) errors.name = 'Введите имя, не меньше 2 символов.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) errors.email = 'Введите почту в формате name@example.com.';
+    if (!v.category) errors.category = 'Выберите тему.';
+    if (!v.rating) errors.rating = 'Поставьте оценку.';
+    if (!v.message) errors.message = 'Напишите отзыв.';
+    return errors;
+  };
+
+  const read = form => {
+    const data = new FormData(form);
+    const v = Object.fromEntries(FIELDS.map(f => [f, String(data.get(f) || '').trim()]));
+    v.rating = Number(v.rating) || null;
+    return v;
+  };
+
+  const showErrors = (form, errors) => {
+    form.querySelectorAll('[data-error-for]').forEach(p => {
+      p.textContent = errors[p.dataset.errorFor] || '';
+    });
+    return Object.keys(errors).length === 0;
+  };
+
+  const counters = form => form.querySelectorAll('[data-counter-for]').forEach(p => {
+    const field = form.elements[p.dataset.counterFor];
+    p.textContent = field.value.length + ' / ' + field.maxLength;
+  });
+
+  window.DB = {
+    client, el, toast, check, read, showErrors, counters,
+    date: s => new Date(s).toLocaleDateString('ru-RU'),
+    list: () => run(() => client.from('reviews').select(PUBLIC).order('created_at', { ascending: false })),
+    listAll: () => run(() => client.from('reviews').select('*').order('created_at', { ascending: false })),
+    add: v => run(() => client.from('reviews').insert(v)),
+    update: (id, v) => run(() => client.from('reviews').update(v).eq('id', id).select().single()),
+    remove: id => run(() => client.from('reviews').delete().eq('id', id).select().single())
+  };
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => document.querySelectorAll(s);
+  const root = document.documentElement;
+
+  const theme = $('#themeToggle');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.textContent = dark ? '☀ Светлая тема' : '☾ Тёмная тема';
+    theme.setAttribute('aria-pressed', dark);
+  };
+  theme?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    paint();
+  });
+  if (theme) paint();
+
+  $('#menuToggle')?.addEventListener('click', e =>
+    e.currentTarget.setAttribute('aria-expanded', $('#siteNav').classList.toggle('open')));
+
+  const fold = (button, open) => {
+    const body = button.closest('.entry-card').querySelector('.card-body');
+    if (!body) return;
+    body.hidden = !open;
+    button.textContent = open ? '−' : '+';
+    button.setAttribute('aria-expanded', open);
+  };
+  all('.toggle-btn').forEach(b => b.addEventListener('click', () => fold(b, b.getAttribute('aria-expanded') !== 'true')));
+  $('#collapseAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, false)));
+  $('#expandAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, true)));
+
+  $('#workSearch')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let found = 0;
+    all('[data-work]').forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(q);
+      if (!card.hidden) found++;
+    });
+    $('#resultCount').textContent = q ? 'Найдено: ' + found : '';
+    $('#emptyMessage').hidden = found > 0;
+  });
+
+  const box = $('#lightbox');
+  if (box) {
+    all('.schema img, .entry-card img').forEach(img => img.addEventListener('click', () => {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.querySelector('p').textContent = img.alt;
+      box.showModal();
+    }));
+    box.querySelector('[data-close]').addEventListener('click', () => box.close());
+  }
+
+  $('[data-demo-toast]')?.addEventListener('click', () => {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'Это уведомление работает.';
+    $('#toastArea').append(toast);
+    setTimeout(() => toast.remove(), 3000);
+  });
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { el, client } = DB;
+  const loginForm = $('loginForm');
+  const editForm = $('editForm');
+  const editDialog = $('editDialog');
+  const confirmDialog = $('confirmDialog');
+  let editId = null;
+  let deleteId = null;
+
+  const status = text => { $('adminStatus').textContent = text; $('adminStatus').hidden = !text; };
+
+  function showPanel(signedIn) {
+    $('loginBox').hidden = signedIn;
+    $('adminPanel').hidden = !signedIn;
+    if (!signedIn) $('adminRows').replaceChildren();
+  }
+
+  async function load() {
+    status('Загрузка…');
+    try {
+      const rows = await DB.listAll();
+      $('adminRows').replaceChildren(...rows.map((r, i) => {
+        const tr = el('tr');
+        [i + 1, DB.date(r.created_at), r.name, r.email, r.category, r.rating,
+          r.message + (r.suggestion ? ' | Предложение: ' + r.suggestion : '')]
+          .forEach(value => tr.append(el('td', value)));
+        const edit = el('button', 'Изменить', 'btn secondary');
+        const remove = el('button', 'Удалить', 'btn danger');
+        edit.type = remove.type = 'button';
+        edit.addEventListener('click', () => openEditor(r));
+        remove.addEventListener('click', () => {
+          deleteId = r.id;
+          $('confirmText').textContent = 'Удалить отзыв от «' + r.name + '»?';
+          confirmDialog.showModal();
+        });
+        const actions = el('td');
+        actions.append(edit, ' ', remove);
+        tr.append(actions);
+        return tr;
+      }));
+      status(rows.length ? '' : 'Отзывов пока нет.');
+    } catch (error) {
+      console.error(error);
+      status('Не удалось загрузить отзывы.');
+    }
+  }
+
+  function openEditor(r) {
+    editId = r ? r.id : null;
+    editForm.reset();
+    DB.showErrors(editForm, {});
+    if (r) ['name', 'email', 'category', 'rating', 'message', 'suggestion']
+      .forEach(f => { editForm.elements[f].value = r[f] ?? ''; });
+    $('editTitle').textContent = r ? 'Изменить запись' : 'Новая запись';
+    DB.counters(editForm);
+    editDialog.showModal();
+  }
+
+  // Пускаем в панель только владельца
+  async function enter() {
+    const { data } = await client.auth.getSession();
+    if (!data.session) return showPanel(false);
+    const owner = await client.rpc('am_i_owner');
+    if (owner.data !== true) {
+      await client.auth.signOut();
+      showPanel(false);
+      $('loginStatus').textContent = 'У этой учётной записи нет прав владельца.';
+      return;
+    }
+    showPanel(true);
+    await load();
+  }
+
+  loginForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    $('loginStatus').textContent = '';
+    // Ник без @ превращается в служебную почту этой учётной записи
+    const login = $('loginEmail').value.trim();
+    const { error } = await client.auth.signInWithPassword({
+      email: login.includes('@') ? login : login.toLowerCase() + '@example.com',
+      password: $('loginPassword').value
+    });
+    if (error) {
+      $('loginStatus').textContent = 'Не удалось войти. Проверьте ник и пароль.';
+      return;
+    }
+    loginForm.reset();
+    await enter();
+  });
+
+  editForm.addEventListener('input', () => DB.counters(editForm));
+  editForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const values = DB.read(editForm);
+    if (!DB.showErrors(editForm, DB.check(values))) return;
+    try {
+      if (editId) await DB.update(editId, values);
+      else await DB.add(values);
+      editDialog.close();
+      DB.toast('Сохранено.');
+      await load();
+    } catch (error) {
+      console.error(error);
+      DB.toast('Не удалось сохранить.');
+    }
+  });
+
+  $('confirmYes').addEventListener('click', async () => {
+    confirmDialog.close();
+    try {
+      await DB.remove(deleteId);
+      DB.toast('Отзыв удалён.');
+      await load();
+    } catch (error) {
+      console.error(error);
+      DB.toast('Не удалось удалить.');
+    }
+  });
+
+  document.querySelectorAll('dialog [data-cancel]').forEach(button =>
+    button.addEventListener('click', () => button.closest('dialog').close()));
+  $('addBtn').addEventListener('click', () => openEditor(null));
+  $('logoutBtn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    showPanel(false);
+  });
+
+  if (client) enter();
+  else { showPanel(false); $('loginStatus').textContent = 'Supabase не загрузился. Обновите страницу.'; }
+})();
+</script>
+</body>
+</html>

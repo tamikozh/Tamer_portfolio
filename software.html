@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Операционные системы и программное обеспечение — Бахытхан Тамерлан</title>
+  <meta name="description" content="Установка систем и программ, лицензии">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#eaf5fb;--text:#0f2238;--muted:#53687d;--accent:#0e8c93;--on-accent:#fff;--bg-card:rgba(255,255,255,.82);--border:rgba(15,34,56,.12);--mark:#ffb48a;--warn:#c8483c;--blob-1:#b8ece6;--shadow:0 10px 30px rgba(15,60,90,.1);--shadow-lg:0 22px 55px rgba(15,60,90,.18);color-scheme:light}
+:root[data-theme="dark"]{--bg:#08131f;--text:#e7f3fb;--muted:#9db3c6;--accent:#4fe0cf;--on-accent:#08131f;--bg-card:rgba(20,39,58,.8);--border:rgba(200,230,255,.14);--warn:#ff8a7e;--blob-1:#12414a;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 22px 55px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Manrope,"Space Grotesk",system-ui,sans-serif;line-height:1.65;color:var(--text);background:radial-gradient(circle at 10% 0,var(--blob-1),transparent 40%),var(--bg);background-attachment:fixed}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono","Space Mono",monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topbar{position:sticky;top:0;z-index:20;padding:10px 16px}
+.topbar-inner,.about-strip-inner{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.logo,.footer-logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-star,.footer-logo span{color:var(--accent);margin-left:3px}
+.site-nav{display:flex;flex-wrap:wrap;gap:2px;margin:auto}
+.site-nav a{padding:5px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:600}
+.site-nav a.active{background:var(--accent);color:var(--on-accent)}
+.topbar-tools{display:flex;gap:8px;margin-left:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn,.theme-toggle,.menu-toggle{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover,.topic-card:hover{transform:translateY(-3px)}
+.btn.secondary,.theme-toggle,.menu-toggle{background:transparent;color:var(--accent)}
+.btn.danger{background:var(--warn);border-color:var(--warn)}
+.theme-toggle,.menu-toggle{padding:5px 11px;font-size:.85rem}
+.menu-toggle{display:none}
+.home-hero,.page-hero{padding:56px 24px 30px}
+.home-hero-content,.page-hero-inner,.page-content{max-width:1180px;margin:auto}
+.page-content{padding:10px 24px 40px}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.08;margin:14px 0}
+.page-hero h1,.home-hero h1 span{background:linear-gradient(90deg,var(--accent),#3b7fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge,.badge,.note{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg-card);font-size:.85rem;font-weight:700}
+.note{border-radius:8px;border-left:4px solid var(--accent)}
+.hero-desc{max-width:36em;font-size:1.1rem}
+.hero-actions,.badge-row,.tools,.filter-bar,.dialog-actions,.stats,.rating-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.hero-card,.code-block{background:#0f2238;color:#e7f3fb;padding:18px;border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
+.hero-card b{color:#4fe0cf}
+.about-strip{padding:0 24px}
+.about-strip-inner{justify-content:space-between}
+.about-label{display:block;font-size:.8rem;color:var(--muted)}
+.about-value{font-weight:700}
+.section-title{margin:44px 0 16px;font-size:1.8rem;width:fit-content;max-width:100%;background:linear-gradient(transparent 68%,var(--mark) 68% 90%,transparent 90%)}
+.about-me,.entry-card,.topic-card,.form-card,.example-box,.screen-card,.figma-project,.analytic-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;min-width:0}
+.card-grid,.screen-grid,.feature-grid,.screen-card-body .swatches,.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.topic-card{color:var(--text);text-decoration:none;margin:0;transition:transform .15s}
+.entry-card h3{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:0}
+.toggle-btn{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.explain,.example-box .label{padding:8px 12px;border-radius:10px;background:rgba(14,140,147,.09)}
+.hint,.counter,.opt,.result-count{font-size:.85rem;color:var(--muted)}
+.req,.field-error{color:var(--warn)}
+.field-error{margin:2px 0;font-size:.88rem}
+.warn{padding:10px 14px;border-radius:10px;border-left:4px solid var(--warn);background:rgba(200,72,60,.1)}
+.swatch{padding:18px;border-radius:14px;font-weight:700}
+.table-wrap,.admin-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;background:var(--bg-card);font-size:.93rem}
+.data-table th,.data-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(14,140,147,.14)}
+.form-card{max-width:680px}
+.form-row{margin-bottom:14px}
+.form-row>label,.label,.filter-bar label{display:block;font-weight:700}
+input:not([type=radio]),select,textarea{max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card)}
+.form-row input:not([type=radio]),.form-row select,.form-row textarea{width:100%}
+option{background:var(--bg);color:var(--text)}
+.tools input[type=search]{flex:1;min-width:200px}
+dialog{width:min(620px,92vw);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.schema img{cursor:zoom-in}
+.lightbox{width:auto;max-width:94vw}
+.lightbox img{max-height:75vh}
+.toast-area{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-lg)}
+.site-footer{text-align:center;padding:34px 16px;border-top:1px solid var(--border);color:var(--muted)}
+.mock,.dash-preview,.prototype,.proto-screen,.mobile-demo,.player-preview{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--bg-card);min-width:0}
+.mock-head,.mock-row,.mock-top,.mock-total,.dash-top,.song-row,.goal-row,.album-row,.dash-stats,.player-controls,.proto-controls,.proto-tabs,.track-times,.mobile-pills,.periods{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:6px 0}
+.chart-bars,.mock-bars{display:flex;align-items:end;gap:8px;height:110px}
+.chart-bars i,.mock-bars i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}
+.mock-progress,.track-progress,.proto-progress{height:7px;border-radius:9px;background:var(--border);overflow:hidden}
+.mock-progress i,.track-progress i,.proto-progress i{display:block;height:100%;background:var(--accent)}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--accent) 68%,var(--border) 0)}
+@media(max-width:860px){
+.menu-toggle{display:inline-block}
+.site-nav{display:none;order:3;width:100%;flex-direction:column}
+.site-nav.open{display:flex}
+.tour-intro,.tour-grid,.feature-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Вид как на тёмном дизайне */
+body{background:radial-gradient(circle at 6% 4%,rgba(45,90,200,.28),transparent 30%),radial-gradient(circle at 95% 16%,rgba(30,160,150,.22),transparent 28%),radial-gradient(circle at 55% 100%,rgba(230,110,110,.12),transparent 32%),var(--bg);background-attachment:fixed}
+.topbar{padding:10px 16px 0}
+.topbar-inner{max-width:1600px;border-radius:40px;padding:9px 14px 9px 28px;min-height:68px}
+.logo{font-size:1.55rem}
+.logo-star{display:inline-block;color:#4fc8e8;font-size:1rem;margin-left:8px;text-shadow:0 0 12px #4fc8e8}
+.site-nav a{font-size:1rem;padding:10px 16px;border-radius:30px}
+.site-nav a.active,.btn{background:linear-gradient(120deg,#4fe0cf,#6b96ff);color:#08131f;border-color:transparent}
+.btn{border-radius:30px;padding:15px 30px;box-shadow:0 10px 30px rgba(79,200,230,.25)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.danger{background:var(--warn)}
+.theme-toggle,.menu-toggle{border-radius:30px;padding:10px 18px;color:var(--text);border-color:var(--border)}
+.home-hero{padding:90px 24px 60px}
+.home-hero-content{max-width:1480px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:80px;justify-items:start;align-content:center}
+.home-hero-content>*{grid-column:1}
+.hero-badge{color:var(--accent);padding:8px 20px}
+.home-hero h1{font-size:clamp(3rem,7vw,8rem);letter-spacing:-.03em;margin:30px 0 16px}
+.home-hero h1 span,.page-hero h1{background:linear-gradient(100deg,#4fd8d0 0%,#6b9bff 60%,#e8908c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{font-size:1.4rem;color:var(--muted)}
+.home-hero-content>.hero-card{grid-column:2;grid-row:1/5;align-self:center;justify-self:stretch;transform:rotate(2deg);background:linear-gradient(160deg,#10273f,#0a1a2d);border:1px solid var(--border);border-radius:34px;padding:30px 36px;font-size:1.15rem;line-height:1.9}
+.hero-card::before{content:"• • •";display:block;font-size:1.6rem;color:#5d7690;margin-bottom:14px}
+.about-strip-inner{max-width:1480px;border-radius:30px;padding:28px 34px}
+.about-label{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.about-value{font-size:1.15rem}
+@media(max-width:1200px){.site-nav a{font-size:.88rem;padding:7px 10px}}
+@media(max-width:860px){
+.topbar-inner{border-radius:24px;padding-left:18px}
+.home-hero{padding:40px 20px}
+.home-hero-content{display:block}
+.home-hero-content>.hero-card{transform:none;font-size:.9rem;padding:20px;margin-top:24px}
+}
+</style>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Тамерлан<span class="logo-star">●</span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="safety.html" title="Техника безопасности и охрана труда">Безопасность</a>
+      <a href="hardware.html" title="Компьютерное оборудование и периферия">Оборудование</a>
+      <a href="software.html" class="active" aria-current="page" title="Операционные системы и программное обеспечение">ОС и ПО</a>
+      <a href="security.html" title="Информационная безопасность">Инфобезопасность</a>
+      <a href="ux-ui.html">UX/UI</a>
+      <a href="figma.html">Figma</a>
+      <a href="html-css.html" title="HTML, CSS и JavaScript">HTML · CSS · JS</a>
+      <a href="reviews.html">Отзывы</a>
+    </nav>
+    <div class="topbar-tools">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☾ Тёмная тема</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">☰ Меню</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">Бахытхан Тамерлан · Web Design · группа 2-135 W-D</div>
+    <h1>Операционные системы и программное обеспечение</h1>
+  </div>
+</section>
+
+<main class="page-content" id="content">
+<h2 class="section-title">Операционные системы и программное обеспечение</h2>
+<p class="intro">Операционные системы, установка и настройка, программы и лицензии.</p>
+
+<div class="tools">
+  <label class="sr-only" for="workSearch">Поиск по работам</label>
+  <input type="search" id="workSearch" placeholder="Поиск по названию и содержанию работ…" autocomplete="off">
+  <span class="result-count" id="resultCount" aria-live="polite"></span>
+  <button type="button" class="btn secondary" id="collapseAll">Свернуть все</button>
+  <button type="button" class="btn secondary" id="expandAll">Развернуть все</button>
+</div>
+<p class="empty-message" id="emptyMessage" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+
+<article class="entry-card" data-work>
+  <h3><span>Сравнение операционных систем</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Сравнение операционных систем">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Три популярные системы и чем они отличаются.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>ОС</th><th>Преимущества</th><th>Особенности</th></tr></thead><tbody><tr><td>Windows</td><td>Широкая совместимость с программами и играми.</td><td>Для полной активации нужна лицензия, система очень популярна.</td></tr><tr><td>Linux (Ubuntu)</td><td>Бесплатная, открытая, гибко настраивается.</td><td>Некоторых коммерческих программ может не быть.</td></tr><tr><td>macOS</td><td>Хорошо оптимизирована под компьютеры Apple.</td><td>Официально ставится на поддерживаемые устройства Apple.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Основные функции операционной системы</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Основные функции операционной системы">−</button></h3>
+  <div class="card-body">
+    <p class="explain">За что отвечает ОС, кроме того, что мы видим на экране.</p>
+    <p>Управление процессами, управление памятью, работа с файлами, управление устройствами и драйверами, интерфейс пользователя, безопасность и учётные записи, работа с сетью.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Системные требования</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Системные требования">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Почему перед установкой нужно сверить характеристики компьютера.</p>
+    <p>Требования зависят от версии ОС. Перед установкой нужно сверить процессор, объём ОЗУ, свободное место, графику, разрядность и требования к безопасности на официальном сайте разработчика.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Подготовка компьютера к установке ОС</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Подготовка компьютера к установке ОС">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Что сделать заранее, чтобы установка прошла без потери данных.</p>
+    <ol><li>Сохранить личные файлы на отдельный носитель.</li><li>Проверить, подходит ли оборудование для выбранной ОС.</li><li>Подготовить установочный образ из официального источника.</li><li>Проверить, что накопитель исправен и есть питание.</li><li>Подготовить лицензионный ключ, если он нужен.</li></ol>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Способы установки и загрузочная флешка</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Способы установки и загрузочная флешка">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Откуда можно ставить ОС и как сделать загрузочную флешку.</p>
+    <p>ОС можно установить с USB-накопителя, с оптического диска (если он поддерживается) или по сети. Для загрузочной флешки скачивают официальный ISO-образ и записывают его официальной утилитой или проверенной программой.</p><p class="warn">Запись образа обычно стирает все данные на флешке.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>BIOS и UEFI</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: BIOS и UEFI">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Основные настройки, которые встречаются перед установкой системы.</p>
+    <ul><li><strong>Boot Order:</strong> порядок загрузки устройств.</li><li><strong>UEFI или Legacy:</strong> режим загрузки.</li><li><strong>Secure Boot:</strong> проверка доверенной загрузки.</li><li><strong>TPM:</strong> модуль безопасности, если он поддерживается.</li><li><strong>SATA Mode:</strong> режим работы контроллера накопителей.</li></ul>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Разделы диска и файловые системы</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Разделы диска и файловые системы">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Из каких частей может состоять диск и какие файловые системы где используют.</p>
+    <p>Пример разметки: раздел EFI для загрузки, основной раздел ОС, раздел для данных и служебные разделы восстановления.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Файловая система</th><th>Где применяется</th></tr></thead><tbody><tr><td>FAT32</td><td>Часто используется для раздела EFI.</td></tr><tr><td>NTFS</td><td>Основная система для Windows.</td></tr><tr><td>ext4</td><td>Распространённая файловая система Linux.</td></tr><tr><td>exFAT</td><td>Удобна для обмена файлами между разными ОС.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Установка и первичная настройка Windows</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Установка и первичная настройка Windows">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Порядок установки системы и что сделать сразу после неё.</p>
+    <ol><li>Загрузиться с установочной флешки.</li><li>Выбрать язык и параметры установки.</li><li>Начать установку и выбрать подходящий вариант.</li><li>Выбрать диск и раздел только после проверки резервной копии.</li><li>Дождаться копирования файлов и перезагрузки.</li><li>Создать учётную запись и задать надёжный пароль.</li><li>Подключить сеть, поставить обновления и драйверы.</li><li>Проверить звук, сеть, графику, принтер и другие устройства.</li></ol>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Установка ОС на виртуальную машину</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Установка ОС на виртуальную машину">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Как поставить вторую систему в программе, не затрагивая основной компьютер.</p>
+    <p>Пример выбранного варианта: VirtualBox и Ubuntu Linux. Понадобятся ISO-образ Ubuntu с официального сайта и установленная программа VirtualBox.</p><ol><li>Установить VirtualBox с официального сайта разработчика.</li><li>Скачать ISO-образ Ubuntu с официального сайта.</li><li>Открыть VirtualBox и нажать «Создать».</li><li>Указать имя виртуальной машины и тип Linux.</li><li>Выделить ресурсы, например 2 ядра процессора и 4 ГБ ОЗУ, если компьютер позволяет.</li><li>Создать виртуальный диск подходящего размера.</li><li>Подключить ISO-образ в настройках виртуального привода.</li><li>Запустить машину и выбрать установку Ubuntu.</li><li>Пройти шаги установщика: язык, раскладка, пользователь.</li><li>После установки перезапустить машину и проверить запуск системы.</li></ol>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Восстановление работы приложения</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Восстановление работы приложения">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Что пробовать по порядку, если программа зависает или не запускается.</p>
+    <ol><li>Перезапустить приложение и компьютер.</li><li>Проверить обновления и системные требования.</li><li>Закрыть зависшие процессы.</li><li>Воспользоваться штатным восстановлением или изменением программы.</li><li>Если не помогло, удалить и установить заново из официального источника.</li></ol>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Типичные ошибки при установке программ</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Типичные ошибки при установке программ">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Какие ошибки встречаются чаще всего и как их исправить.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Ошибка</th><th>Причина</th><th>Решение</th></tr></thead><tbody><tr><td>Недостаточно места</td><td>Мало свободного места на диске.</td><td>Освободить место после проверки файлов.</td></tr><tr><td>Несовместимая версия</td><td>Программа не подходит ОС или разрядности.</td><td>Скачать подходящую версию.</td></tr><tr><td>Нет прав</td><td>Ограниченная учётная запись.</td><td>Обратиться к администратору.</td></tr><tr><td>Повреждённый установщик</td><td>Файл скачался не полностью.</td><td>Скачать заново с сайта разработчика.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Установка офисных и прикладных программ</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Установка офисных и прикладных программ">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Общий порядок, который подходит для большинства программ.</p>
+    <p>Перед установкой проверить требования и свободное место, скачать установщик с официального сайта, закрыть лишние программы, запустить установку, выбрать компоненты и завершить настройку. После установки открыть программу, проверить основные функции и обновить её.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Программы для работы с PDF</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Программы для работы с PDF">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Какие бывают программы и как выбрать подходящую.</p>
+    <p>Adobe Acrobat Reader подходит для просмотра и пометок, браузеры тоже открывают PDF, а PDF24 и другие редакторы дают больше возможностей. Выбор зависит от того, нужно ли только читать документ или изменять его.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Программы для видеоконференций, аудио и видео</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Программы для видеоконференций, аудио и видео">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Какие программы используют для связи, записи и просмотра.</p>
+    <p>Для видеосвязи используют Zoom, Microsoft Teams и Google Meet. Для аудио и видео подходят Audacity, VLC, OBS Studio и видеоредакторы. Программы нужно скачивать с официальных сайтов или из доверенных магазинов приложений.</p>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Лицензионное и нелицензионное программное обеспечение</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Лицензионное и нелицензионное программное обеспечение">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Чем отличаются эти два вида ПО и почему лучше выбирать лицензионное.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Критерий</th><th>Лицензионное</th><th>Нелицензионное</th></tr></thead><tbody><tr><td>Право использования</td><td>Соответствует условиям лицензии.</td><td>Используется с нарушением условий.</td></tr><tr><td>Обновления</td><td>Обычно приходят официально.</td><td>Могут быть недоступны или небезопасны.</td></tr><tr><td>Безопасность</td><td>Можно получить поддержку разработчика.</td><td>Возможны вредоносные изменения.</td></tr><tr><td>Поддержка</td><td>Есть официальная поддержка по условиям продукта.</td><td>Обычно её нет.</td></tr></tbody></table></div>
+  </div>
+</article>
+
+<article class="entry-card" data-work>
+  <h3><span>Безопасная установка программ</span><button type="button" class="toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть: Безопасная установка программ">−</button></h3>
+  <div class="card-body">
+    <p class="explain">Порядок, который помогает не установить лишнего и не нарушить закон.</p>
+    <p>Проверить лицензию и системные требования, перейти на официальный сайт, скачать установщик, проверить издателя, установить, активировать законным способом и обновить. Использовать нелицензионное ПО не стоит: лучше выбрать бесплатную или пробную законную альтернативу.</p>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Тамерлан<span>●</span></div>
+  <p>Бахытхан Тамерлан · группа 2-135 W-D</p>
+  <p>© 2026 · Учебный проект: сайт создан в образовательных целях</p>
+  <p><a href="admin.html">Вход для владельца</a></p>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Увеличенное изображение">
+  <img src="" alt="">
+  <p></p>
+  <button type="button" class="btn" data-close>Закрыть</button>
+</dialog>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => document.querySelectorAll(s);
+  const root = document.documentElement;
+
+  const theme = $('#themeToggle');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.textContent = dark ? '☀ Светлая тема' : '☾ Тёмная тема';
+    theme.setAttribute('aria-pressed', dark);
+  };
+  theme?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    paint();
+  });
+  if (theme) paint();
+
+  $('#menuToggle')?.addEventListener('click', e =>
+    e.currentTarget.setAttribute('aria-expanded', $('#siteNav').classList.toggle('open')));
+
+  const fold = (button, open) => {
+    const body = button.closest('.entry-card').querySelector('.card-body');
+    if (!body) return;
+    body.hidden = !open;
+    button.textContent = open ? '−' : '+';
+    button.setAttribute('aria-expanded', open);
+  };
+  all('.toggle-btn').forEach(b => b.addEventListener('click', () => fold(b, b.getAttribute('aria-expanded') !== 'true')));
+  $('#collapseAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, false)));
+  $('#expandAll')?.addEventListener('click', () => all('.toggle-btn').forEach(b => fold(b, true)));
+
+  $('#workSearch')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let found = 0;
+    all('[data-work]').forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(q);
+      if (!card.hidden) found++;
+    });
+    $('#resultCount').textContent = q ? 'Найдено: ' + found : '';
+    $('#emptyMessage').hidden = found > 0;
+  });
+
+  const box = $('#lightbox');
+  if (box) {
+    all('.schema img, .entry-card img').forEach(img => img.addEventListener('click', () => {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.querySelector('p').textContent = img.alt;
+      box.showModal();
+    }));
+    box.querySelector('[data-close]').addEventListener('click', () => box.close());
+  }
+
+  $('[data-demo-toast]')?.addEventListener('click', () => {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'Это уведомление работает.';
+    $('#toastArea').append(toast);
+    setTimeout(() => toast.remove(), 3000);
+  });
+})();
+</script>
+</body>
+</html>
